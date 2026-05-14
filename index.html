@@ -1,0 +1,3682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>File Vault — Income Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css" />
+<style>
+  /* ============================================================
+     INCOME LAB DESIGN TOKENS
+     ============================================================ */
+  :root {
+    /* Brand */
+    --clr-alt-blue-primary: #0A3371;
+    --clr-alt-blue-200: #154A9A;
+    --clr-main-accent-300: #1582D0;
+    --clr-main-accent-200: #3F9DDD;
+    --clr-main-accent-100: #DCEEFB;
+    --clr-main-accent-50:  #F2F8FD;
+
+    /* Surfaces */
+    --clr-background-100: #FAFAFB;
+    --clr-background-200: #F5F5F5;
+    --clr-background-300: #EEEFF1;
+    --clr-surface:        #FFFFFF;
+    --clr-surface-raised: #FFFFFF;
+
+    /* Text */
+    --clr-text-primary:   #0F1B2D;
+    --clr-text-secondary: #4A5568;
+    --clr-text-tertiary:  #6B7280;
+    --clr-text-muted:     #9CA3AF;
+    --clr-text-onDark:    #FFFFFF;
+
+    /* Borders */
+    --clr-border-100: #E6E8EB;
+    --clr-border-200: #D5D9DE;
+    --clr-border-300: #B7BDC4;
+
+    /* Status */
+    --clr-success-300: #16A34A;
+    --clr-success-100: #DCFCE7;
+    --clr-error-300:   #DC2626;
+    --clr-error-100:   #FEE2E2;
+    --clr-warning-300: #D97706;
+    --clr-warning-100: #FEF3C7;
+    --clr-info-300:    #0EA5E9;
+    --clr-info-100:    #E0F2FE;
+
+    /* Visibility pills (Only Me / Firm / Link / Client) */
+    --clr-vis-private-bg:  #F1F3F5;
+    --clr-vis-private-fg:  #4A5568;
+    --clr-vis-firm-bg:     #EEF2FF;
+    --clr-vis-firm-fg:     #4338CA;
+    --clr-vis-link-bg:     #ECFEFF;
+    --clr-vis-link-fg:     #0E7490;
+    --clr-vis-client-bg:   #DCFCE7;
+    --clr-vis-client-fg:   #166534;
+    --clr-vis-revoked-bg:  #FEE2E2;
+    --clr-vis-revoked-fg:  #991B1B;
+
+    /* AI accent (sparingly) */
+    --clr-ai-300: #7C3AED;
+    --clr-ai-100: #F3E8FF;
+
+    /* Effects */
+    --shadow-sm: 0 1px 2px rgba(15, 27, 45, 0.06);
+    --shadow-md: 0 4px 12px rgba(15, 27, 45, 0.08);
+    --shadow-lg: 0 12px 32px rgba(15, 27, 45, 0.12);
+    --shadow-panel: -8px 0 24px rgba(15, 27, 45, 0.10);
+
+    /* Radii */
+    --r-sm: 4px;
+    --r-md: 6px;
+    --r-lg: 8px;
+    --r-xl: 12px;
+    --r-pill: 999px;
+
+    /* Spacing */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-7: 32px;
+    --sp-8: 40px;
+
+    /* Layout */
+    --header-h: 60px;
+    --tabs-h: 48px;
+    --rail-w: 52px;
+
+    /* Motion */
+    --t-fast: 120ms;
+    --t-base: 180ms;
+    --t-slow: 240ms;
+  }
+
+  [data-theme="dark"] {
+    --clr-alt-blue-primary: #061F47;
+    --clr-alt-blue-200: #0A3371;
+    --clr-main-accent-300: #3F9DDD;
+    --clr-main-accent-200: #1582D0;
+    --clr-main-accent-100: #112B45;
+    --clr-main-accent-50:  #0F1B2D;
+
+    --clr-background-100: #0B1322;
+    --clr-background-200: #0F1B2D;
+    --clr-background-300: #16243B;
+    --clr-surface:        #16243B;
+    --clr-surface-raised: #1B2D49;
+
+    --clr-text-primary:   #F1F4F8;
+    --clr-text-secondary: #B6BFCC;
+    --clr-text-tertiary:  #8893A4;
+    --clr-text-muted:     #6B7686;
+    --clr-text-onDark:    #FFFFFF;
+
+    --clr-border-100: #1F3050;
+    --clr-border-200: #2A3F63;
+    --clr-border-300: #3E5478;
+
+    --clr-success-100: #052E1A;
+    --clr-error-100:   #3D1010;
+    --clr-warning-100: #3A2606;
+    --clr-info-100:    #052E45;
+
+    --clr-vis-private-bg:  #1F2A3D;
+    --clr-vis-private-fg:  #B6BFCC;
+    --clr-vis-firm-bg:     #1B1F44;
+    --clr-vis-firm-fg:     #A5B4FC;
+    --clr-vis-link-bg:     #082F3A;
+    --clr-vis-link-fg:     #67E8F9;
+    --clr-vis-client-bg:   #052E1A;
+    --clr-vis-client-fg:   #86EFAC;
+    --clr-vis-revoked-bg:  #3D1010;
+    --clr-vis-revoked-fg:  #FCA5A5;
+
+    --clr-ai-100: #2E1065;
+
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.6);
+    --shadow-panel: -8px 0 24px rgba(0,0,0,0.5);
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *:focus-visible {
+    outline: 2px solid var(--clr-main-accent-300);
+    outline-offset: 2px;
+    border-radius: var(--r-sm);
+  }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--clr-text-primary);
+    background: var(--clr-background-200);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, select { font-family: inherit; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  /* ============================================================
+     TOP HEADER (Income Lab global nav)
+     ============================================================ */
+  .app-header {
+    height: var(--header-h);
+    background: var(--clr-surface);
+    border-bottom: 1px solid var(--clr-border-100);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--sp-4);
+    position: relative;
+    z-index: 50;
+  }
+  .brand-mark {
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    margin-right: var(--sp-5);
+    flex-shrink: 0;
+    color: var(--clr-main-accent-300);
+  }
+  .brand-mark svg { width: 100%; height: 100%; }
+  .brand-mark:hover { color: var(--clr-alt-blue-200); }
+  .top-tabs { display: flex; align-items: center; gap: 0; height: 100%; }
+  .top-tab {
+    height: 100%;
+    padding: 0 var(--sp-5);
+    display: inline-flex; align-items: center;
+    color: var(--clr-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: color var(--t-fast), border-color var(--t-fast);
+    min-height: 44px;
+  }
+  .top-tab:hover { color: var(--clr-text-primary); }
+  .top-tab.is-active {
+    color: var(--clr-main-accent-300);
+    border-bottom-color: var(--clr-main-accent-300);
+    font-weight: 600;
+  }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
+  .icon-btn {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border-radius: var(--r-pill);
+    color: var(--clr-text-secondary);
+    border: 1px solid var(--clr-border-200);
+    background: var(--clr-surface);
+    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    position: relative;
+  }
+  .icon-btn:hover {
+    background: var(--clr-background-100);
+    color: var(--clr-text-primary);
+    border-color: var(--clr-border-300);
+  }
+  .icon-btn i { font-size: 18px; }
+  .icon-btn .dot-badge {
+    position: absolute; top: -2px; right: -2px;
+    min-width: 16px; height: 16px;
+    background: var(--clr-error-300);
+    color: white;
+    border-radius: var(--r-pill);
+    font-size: 9px; font-weight: 700;
+    padding: 0 4px;
+    display: grid; place-items: center;
+    border: 2px solid var(--clr-surface);
+  }
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: var(--r-pill);
+    background: var(--clr-alt-blue-primary);
+    color: white; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.04em;
+    display: grid; place-items: center;
+    cursor: pointer;
+    margin-left: var(--sp-2);
+    transition: background var(--t-fast);
+  }
+  .avatar:hover { background: var(--clr-alt-blue-200); }
+  .help-pill {
+    width: 36px; height: 36px;
+    border-radius: var(--r-pill);
+    background: var(--clr-alt-blue-primary);
+    color: white;
+    display: grid; place-items: center;
+    transition: background var(--t-fast);
+  }
+  .help-pill:hover { background: var(--clr-alt-blue-200); }
+  .help-pill i { font-size: 16px; }
+
+  /* ============================================================
+     GROUP PILL (next to brand)
+     ============================================================ */
+  .group-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 32px; padding: 0 8px 0 4px;
+    background: transparent;
+    border-radius: var(--r-md);
+    color: var(--clr-text-primary);
+    font-size: 13px; font-weight: 600;
+    margin-right: var(--sp-5);
+    transition: background var(--t-fast);
+  }
+  .group-pill:hover { background: var(--clr-background-300); }
+  .group-pill i { font-size: 14px; color: var(--clr-text-tertiary); }
+  .group-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+
+  /* Apps button — when launcher is open, show active state */
+  .apps-btn.is-open {
+    background: var(--clr-main-accent-100);
+    color: var(--clr-main-accent-300);
+  }
+
+  /* ============================================================
+     APPS LAUNCHER PANEL
+     ============================================================ */
+  .apps-panel {
+    position: fixed;
+    top: calc(var(--header-h) - 4px);
+    right: 90px;
+    width: 480px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 95;
+    padding: var(--sp-4);
+    transform: translateY(-4px) scale(0.98);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-fast), transform var(--t-fast);
+  }
+  .apps-panel.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .apps-panel-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 8px var(--sp-3);
+    border-bottom: 1px solid var(--clr-border-100);
+    margin-bottom: var(--sp-3);
+    font-size: 13px; font-weight: 600;
+    color: var(--clr-text-primary);
+  }
+  .apps-panel-head > i:first-child { font-size: 16px; color: var(--clr-main-accent-300); }
+  .apps-info { margin-left: auto; color: var(--clr-text-tertiary); font-size: 14px; cursor: help; }
+
+  .apps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .app-tile {
+    position: relative;
+    text-align: left;
+    padding: var(--sp-4);
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-lg);
+    background: var(--clr-surface);
+    transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast);
+    cursor: pointer;
+    display: flex; flex-direction: column; gap: 4px;
+    min-height: 96px;
+  }
+  .app-tile:hover { border-color: var(--clr-main-accent-300); transform: translateY(-1px); }
+  .app-tile.is-active {
+    background: var(--clr-main-accent-50);
+    border-color: var(--clr-main-accent-300);
+    box-shadow: 0 0 0 2px var(--clr-main-accent-300) inset;
+  }
+  .app-tile-check {
+    position: absolute; top: 10px; left: 10px;
+    width: 18px; height: 18px;
+    border-radius: var(--r-pill);
+    background: var(--clr-main-accent-300);
+    color: white;
+    place-items: center;
+    font-size: 12px;
+    display: none;
+  }
+  .app-tile.is-active .app-tile-check { display: grid; }
+  .app-tile-check i { font-size: 11px; }
+  .app-tile-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--r-md);
+    display: grid; place-items: center;
+    margin-bottom: var(--sp-2);
+  }
+  .app-tile-icon i { font-size: 18px; }
+  .app-tile-icon.il-app    { background: var(--clr-surface); color: var(--clr-main-accent-300); border: 1px solid var(--clr-border-100); }
+  .app-tile-icon.il-app svg { width: 18px; height: 18px; }
+  .app-tile-icon.penny-app { background: linear-gradient(135deg, #FF6B9D 0%, #C44CDB 100%); color: white; }
+  .app-tile-icon.vault-app { background: var(--clr-main-accent-100); color: var(--clr-main-accent-300); }
+  .app-tile-icon.wealth-app{ background: var(--clr-vis-firm-bg); color: var(--clr-vis-firm-fg); }
+  .app-tile-icon.portal-app{ background: var(--clr-info-100); color: var(--clr-info-300); }
+  .app-tile-icon.firm-app  { background: var(--clr-background-300); color: var(--clr-text-secondary); }
+  .app-tile-name { font-size: 13px; font-weight: 600; color: var(--clr-text-primary); }
+  .app-tile-desc { font-size: 11px; color: var(--clr-text-tertiary); line-height: 1.4; }
+
+  .app-pill {
+    position: absolute; top: 10px; right: 10px;
+    height: 18px; padding: 0 6px;
+    border-radius: var(--r-pill);
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.04em;
+    display: inline-grid; place-items: center;
+  }
+  .app-pill-new  { background: var(--clr-main-accent-300); color: white; }
+  .app-pill-beta { background: var(--clr-ai-100); color: var(--clr-ai-300); }
+
+  /* ============================================================
+     APP BODY (rail + main)
+     ============================================================ */
+  .app-body {
+    height: calc(100vh - var(--header-h));
+    display: flex;
+  }
+  .side-rail {
+    width: var(--rail-w);
+    background: var(--clr-alt-blue-primary);
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: var(--sp-3) 0;
+    gap: var(--sp-1);
+    flex-shrink: 0;
+  }
+  .rail-btn {
+    width: 36px; height: 36px;
+    border-radius: var(--r-md);
+    color: rgba(255,255,255,0.75);
+    display: grid; place-items: center;
+    transition: background var(--t-fast), color var(--t-fast);
+    position: relative;
+  }
+  .rail-btn i { font-size: 18px; }
+  .rail-btn:hover { background: rgba(255,255,255,0.10); color: white; }
+  .rail-btn.is-active { background: var(--clr-main-accent-300); color: white; }
+  .rail-btn .rail-tip {
+    position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+    background: var(--clr-text-primary); color: white;
+    padding: 4px 8px; font-size: 12px; font-weight: 500;
+    border-radius: var(--r-sm); white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--t-fast);
+    z-index: 60;
+  }
+  .rail-btn:hover .rail-tip { opacity: 1; }
+  .rail-divider { width: 24px; height: 1px; background: rgba(255,255,255,0.15); margin: var(--sp-2) 0; }
+
+  .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Vault sub-tabs */
+  .vault-tabs {
+    height: var(--tabs-h);
+    background: var(--clr-surface);
+    border-bottom: 1px solid var(--clr-border-100);
+    padding: 0 var(--sp-7);
+    display: flex; align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .vault-tab {
+    height: 100%;
+    padding: 0 var(--sp-4);
+    display: inline-flex; align-items: center;
+    color: var(--clr-text-secondary);
+    font-size: 13px; font-weight: 500;
+    border-bottom: 2px solid transparent;
+    margin-right: var(--sp-2);
+    transition: color var(--t-fast), border-color var(--t-fast);
+    min-height: 44px;
+  }
+  .vault-tab:hover { color: var(--clr-text-primary); }
+  .vault-tab.is-active {
+    color: var(--clr-main-accent-300);
+    border-bottom-color: var(--clr-main-accent-300);
+    font-weight: 600;
+  }
+
+  .main-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--sp-6) var(--sp-7);
+    background: var(--clr-background-200);
+  }
+
+  /* ============================================================
+     PAGE HEADER
+     ============================================================ */
+  .page-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-5);
+  }
+  .page-title { font-size: 22px; font-weight: 700; color: var(--clr-text-primary); line-height: 1.2; letter-spacing: -0.01em; }
+  .page-subtitle { font-size: 13px; color: var(--clr-text-tertiary); margin-top: 4px; max-width: 60ch; line-height: 1.5; }
+  .page-actions { display: flex; align-items: center; gap: var(--sp-2); }
+
+  /* ============================================================
+     BUTTONS — IL pattern: pill-shaped, medium weight, tight icon gap
+     ============================================================ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px;
+    height: 36px; padding: 0 var(--sp-4);
+    border-radius: var(--r-pill);
+    font-size: 13px; font-weight: 600;
+    transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+    white-space: nowrap;
+    min-height: 36px;
+    border: 1px solid transparent;
+    letter-spacing: -0.005em;
+  }
+  .btn i { font-size: 14px; }
+  .btn-primary {
+    background: var(--clr-main-accent-300); color: white;
+    box-shadow: 0 1px 2px rgba(21, 130, 208, 0.18);
+  }
+  .btn-primary:hover { background: var(--clr-alt-blue-200); box-shadow: 0 2px 4px rgba(21, 130, 208, 0.24); }
+  .btn-secondary {
+    background: var(--clr-surface);
+    color: var(--clr-main-accent-300);
+    border-color: var(--clr-main-accent-300);
+  }
+  .btn-secondary:hover { background: var(--clr-main-accent-50); }
+  .btn-ghost { color: var(--clr-text-secondary); }
+  .btn-ghost:hover { background: var(--clr-background-300); color: var(--clr-text-primary); }
+  .btn-danger { background: var(--clr-error-300); color: white; }
+  .btn-danger:hover { filter: brightness(1.05); }
+  .btn-lg { height: 40px; padding: 0 var(--sp-5); font-size: 13px; }
+  .btn-sm { height: 28px; padding: 0 var(--sp-3); font-size: 12px; min-height: 28px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+  .split-btn { position: relative; display: inline-flex; }
+
+  /* ============================================================
+     KPI STRIP — IL pattern: icon+label centered top, big number centered below
+     ============================================================ */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-5);
+  }
+  .kpi-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-lg);
+    padding: var(--sp-5) var(--sp-4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px;
+    text-align: center;
+    transition: border-color var(--t-fast);
+    min-height: 120px;
+  }
+  .kpi-card:hover { border-color: var(--clr-border-200); }
+  .kpi-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600;
+    color: var(--clr-text-primary);
+  }
+  .kpi-label i {
+    font-size: 16px;
+    color: var(--clr-text-secondary);
+  }
+  .kpi-value {
+    font-size: 32px; font-weight: 700;
+    color: var(--clr-text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    display: flex; align-items: baseline; gap: 2px;
+  }
+  .kpi-value.is-good { color: var(--clr-success-300); }
+  .kpi-value.is-info { color: var(--clr-main-accent-300); }
+  .kpi-value.is-warn { color: var(--clr-warning-300); }
+  .kpi-value.is-bad  { color: var(--clr-error-300); }
+  .kpi-value .unit { font-size: 18px; font-weight: 600; color: var(--clr-text-tertiary); margin-left: 4px; }
+  .kpi-meta { font-size: 12px; color: var(--clr-text-tertiary); }
+  .kpi-meta .delta-up { color: var(--clr-success-300); font-weight: 600; }
+  .kpi-meta .delta-flat { color: var(--clr-text-tertiary); }
+  .kpi-strip.col-3 { grid-template-columns: repeat(3, 1fr); }
+
+  /* View toolbar (grid/list toggle) */
+  .view-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: var(--sp-4);
+  }
+  .view-toolbar-count {
+    font-size: 13px; color: var(--clr-text-tertiary);
+  }
+  .view-toggle {
+    display: inline-flex;
+    border: 1px solid var(--clr-border-200);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--clr-surface);
+  }
+  .view-toggle-btn {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    background: transparent;
+    color: var(--clr-text-tertiary);
+    cursor: pointer;
+    transition: background var(--t-fast), color var(--t-fast);
+    border-right: 1px solid var(--clr-border-200);
+  }
+  .view-toggle-btn:last-child { border-right: none; }
+  .view-toggle-btn:hover { background: var(--clr-background-200); color: var(--clr-text-primary); }
+  .view-toggle-btn.is-active {
+    background: var(--clr-main-accent-300);
+    color: white;
+  }
+  .view-toggle-btn i { font-size: 16px; }
+
+  /* ============================================================
+     CONTENT CARD (table container)
+     ============================================================ */
+  .card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .filter-bar {
+    display: flex; align-items: center; gap: var(--sp-2);
+    padding: 12px var(--sp-4);
+    border-bottom: 1px solid var(--clr-border-100);
+    flex-wrap: wrap;
+  }
+  .filter-left { display: flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0; flex-wrap: wrap; }
+  .filter-right { display: flex; align-items: center; gap: var(--sp-3); margin-left: auto; }
+
+  .input {
+    height: 36px; padding: 0 var(--sp-3);
+    border: 1px solid var(--clr-border-200);
+    background: var(--clr-surface);
+    border-radius: var(--r-md);
+    color: var(--clr-text-primary);
+    font-size: 13px;
+    display: inline-flex; align-items: center;
+    transition: border-color var(--t-fast);
+    min-width: 0;
+  }
+  .input:focus { border-color: var(--clr-main-accent-300); outline: none; }
+
+  /* Custom dropdown — replaces native <select> styling */
+  .dropdown { position: relative; display: inline-block; min-width: 0; }
+  .dropdown select.native { display: none; }
+  .dropdown-trigger {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 36px; padding: 0 12px;
+    border: 1px solid var(--clr-border-200);
+    background: var(--clr-surface);
+    border-radius: var(--r-md);
+    color: var(--clr-text-primary);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--t-fast), background var(--t-fast);
+    min-width: 0;
+    text-align: left;
+    width: 100%;
+  }
+  .dropdown-trigger:hover { border-color: var(--clr-border-300); background: var(--clr-background-100); }
+  .dropdown.is-open .dropdown-trigger { border-color: var(--clr-main-accent-300); background: var(--clr-surface); }
+  .dropdown-value {
+    flex: 1; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .dropdown-chev { font-size: 16px; color: var(--clr-text-tertiary); transition: transform var(--t-fast); flex-shrink: 0; }
+  .dropdown.is-open .dropdown-chev { transform: rotate(180deg); }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    max-height: 320px; overflow-y: auto;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-md);
+    padding: 4px;
+    z-index: 80;
+    display: none;
+    white-space: nowrap;
+  }
+  .dropdown.is-open .dropdown-menu { display: block; }
+
+  .dropdown-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    color: var(--clr-text-primary);
+    cursor: pointer; width: 100%; text-align: left;
+    background: transparent;
+    border: none;
+    transition: background var(--t-fast);
+    font-weight: 500;
+  }
+  .dropdown-item:hover { background: var(--clr-background-200); }
+  .dropdown-item.is-selected {
+    background: var(--clr-main-accent-50);
+    color: var(--clr-main-accent-300);
+  }
+  .dropdown-item.is-selected::after {
+    content: '';
+    width: 14px; height: 7px;
+    border-bottom: 2px solid var(--clr-main-accent-300);
+    border-left: 2px solid var(--clr-main-accent-300);
+    transform: rotate(-45deg);
+    margin-left: auto;
+    margin-right: 4px;
+    margin-top: -3px;
+  }
+
+  /* Sizing variants */
+  .dropdown-house .dropdown-trigger { min-width: 200px; font-weight: 600; }
+  .dropdown-filter .dropdown-trigger { min-width: 160px; color: var(--clr-text-secondary); }
+  .dropdown-ipp .dropdown-trigger { min-width: 64px; height: 28px; font-size: 12px; padding: 0 8px; }
+  .dropdown-ipp .dropdown-chev { font-size: 14px; }
+  .dropdown-role .dropdown-trigger { min-width: 96px; height: 40px; }
+  .dropdown-role-sm .dropdown-trigger { min-width: 80px; height: 32px; font-size: 12px; padding: 0 10px; }
+  .dropdown-field .dropdown-trigger { width: 100%; height: 40px; font-size: 14px; }
+  .dropdown-field .dropdown-menu { min-width: 100%; }
+
+  .search {
+    position: relative; flex: 1; max-width: 360px;
+  }
+  .search i {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--clr-text-tertiary); font-size: 16px;
+  }
+  .search input {
+    width: 100%; height: 36px;
+    padding: 0 var(--sp-4) 0 36px;
+    border: 1px solid var(--clr-border-200);
+    background: var(--clr-surface);
+    border-radius: var(--r-md);
+    color: var(--clr-text-primary); font-size: 13px;
+    transition: border-color var(--t-fast);
+  }
+  .search input:focus { border-color: var(--clr-main-accent-300); outline: none; }
+  .search input::placeholder { color: var(--clr-text-muted); }
+
+  /* Breadcrumb pills */
+  .crumb-row { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+  .crumb-sep { color: var(--clr-text-muted); font-size: 14px; }
+  .crumb-pill {
+    height: 32px; padding: 0 var(--sp-3);
+    display: inline-flex; align-items: center; gap: 6px;
+    border-radius: var(--r-md);
+    font-size: 13px; font-weight: 500;
+    color: var(--clr-text-secondary);
+    transition: background var(--t-fast), color var(--t-fast);
+  }
+  .crumb-pill:hover { background: var(--clr-background-300); color: var(--clr-text-primary); }
+  .crumb-pill.is-current {
+    background: var(--clr-main-accent-100);
+    color: var(--clr-main-accent-300);
+    font-weight: 600;
+  }
+  .crumb-pill i { font-size: 14px; }
+
+  .items-per-page {
+    display: flex; align-items: center; gap: var(--sp-2);
+    color: var(--clr-text-tertiary); font-size: 12px;
+  }
+  .ipp-select {
+    height: 28px; padding: 0 22px 0 var(--sp-2);
+    border: 1px solid var(--clr-border-200);
+    border-radius: var(--r-sm);
+    font-size: 12px;
+    background: var(--clr-surface);
+    color: var(--clr-text-primary);
+    cursor: pointer;
+    position: relative;
+  }
+
+  /* ============================================================
+     TABLE
+     ============================================================ */
+  .table-wrap { overflow-x: auto; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .data-table thead th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clr-text-primary);
+    padding: 14px var(--sp-5) 12px;
+    border-bottom: 1px solid var(--clr-border-100);
+    background: var(--clr-surface);
+    position: sticky; top: 0; z-index: 1;
+    white-space: nowrap;
+  }
+  .data-table thead th .sort {
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer;
+    color: var(--clr-text-primary);
+  }
+  .data-table thead th .sort i {
+    font-size: 14px;
+    color: var(--clr-text-tertiary);
+    transition: color var(--t-fast);
+  }
+  .data-table thead th .sort:hover i { color: var(--clr-main-accent-300); }
+  .data-table thead th.is-sorted .sort i { color: var(--clr-main-accent-300); }
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--clr-border-100);
+    transition: background var(--t-fast);
+    cursor: pointer;
+  }
+  .data-table tbody tr:hover { background: var(--clr-background-100); }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr.is-selected { background: var(--clr-main-accent-50); }
+  .data-table tbody td {
+    padding: 10px var(--sp-5);
+    color: var(--clr-text-primary);
+    vertical-align: middle;
+    height: 44px;
+  }
+  .data-table .col-name { font-weight: 500; min-width: 220px; }
+  .data-table .col-checkbox {
+    width: 44px; padding-right: 0;
+    text-align: center;
+  }
+  .data-table .col-checkbox .checkbox { vertical-align: middle; }
+  .data-table .col-actions { width: 100px; text-align: right; }
+  .data-table thead th.col-checkbox { padding-top: 0; padding-bottom: 0; height: 44px; }
+  .data-table thead .col-checkbox .checkbox { vertical-align: middle; }
+
+  .name-cell { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+  .name-cell i.f-icon { font-size: 18px; flex-shrink: 0; }
+  .name-cell .f-folder { color: var(--clr-main-accent-300); }
+  .name-cell .f-file { color: var(--clr-text-tertiary); }
+  .name-cell .name-text {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  /* Favorite cue — small filled star inside the name cell */
+  .fav-star {
+    width: 14px; height: 14px;
+    fill: var(--clr-main-accent-300);
+    flex-shrink: 0;
+    margin-left: 2px;
+  }
+
+  /* Type tag — IL Vault style: rounded rectangle, bordered, file/folder variants */
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 10px;
+    background: var(--clr-surface);
+    color: var(--clr-text-primary);
+    border-radius: var(--r-md);
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--clr-border-200);
+  }
+  .tag i { font-size: 14px; color: var(--clr-text-tertiary); }
+  .tag.is-folder {
+    background: var(--clr-main-accent-50);
+    color: var(--clr-main-accent-300);
+    border-color: var(--clr-main-accent-200);
+  }
+  .tag.is-folder i { color: var(--clr-main-accent-300); }
+
+  /* Owner cell */
+  .owner-cell { display: flex; align-items: center; gap: var(--sp-2); }
+  .owner-avatar {
+    width: 22px; height: 22px;
+    border-radius: var(--r-pill);
+    background: var(--clr-background-300);
+    color: var(--clr-text-secondary);
+    font-size: 10px; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  .owner-system {
+    background: var(--clr-alt-blue-primary);
+    color: white;
+  }
+
+  /* Visibility tag — matches IL DS Status Tag: bordered rounded rectangle */
+  .vis-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 10px;
+    border-radius: var(--r-md);
+    font-size: 12px; font-weight: 500;
+    white-space: nowrap;
+    border: 1px solid currentColor;
+    line-height: 1;
+  }
+  .vis-pill i { font-size: 13px; }
+  .vis-private {
+    background: var(--clr-vis-private-bg);
+    color: var(--clr-vis-private-fg);
+    border-color: var(--clr-border-200);
+  }
+  .vis-firm {
+    background: var(--clr-vis-firm-bg);
+    color: var(--clr-vis-firm-fg);
+    border-color: color-mix(in srgb, var(--clr-vis-firm-fg) 30%, transparent);
+  }
+  .vis-link {
+    background: var(--clr-vis-link-bg);
+    color: var(--clr-vis-link-fg);
+    border-color: color-mix(in srgb, var(--clr-vis-link-fg) 30%, transparent);
+  }
+  .vis-client {
+    background: var(--clr-vis-client-bg);
+    color: var(--clr-vis-client-fg);
+    border-color: color-mix(in srgb, var(--clr-vis-client-fg) 30%, transparent);
+  }
+  .vis-revoked {
+    background: var(--clr-vis-revoked-bg);
+    color: var(--clr-vis-revoked-fg);
+    border-color: color-mix(in srgb, var(--clr-vis-revoked-fg) 30%, transparent);
+  }
+
+  /* Row actions */
+  .row-kebab {
+    width: 28px; height: 28px;
+    border-radius: var(--r-sm);
+    color: var(--clr-text-tertiary);
+    display: inline-grid; place-items: center;
+    transition: background var(--t-fast), color var(--t-fast);
+  }
+  .row-kebab:hover { background: var(--clr-background-300); color: var(--clr-text-primary); }
+
+  /* Checkbox */
+  .checkbox {
+    appearance: none; width: 16px; height: 16px;
+    border: 1.5px solid var(--clr-border-300);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    position: relative;
+    background: var(--clr-surface);
+    transition: background var(--t-fast), border-color var(--t-fast);
+  }
+  .checkbox:checked {
+    background: var(--clr-main-accent-300);
+    border-color: var(--clr-main-accent-300);
+  }
+  .checkbox:checked::after {
+    content: '';
+    position: absolute; left: 4px; top: 1px;
+    width: 5px; height: 9px;
+    border-right: 2px solid white; border-bottom: 2px solid white;
+    transform: rotate(45deg);
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex; align-items: center; justify-content: center;
+    padding: var(--sp-4);
+    gap: var(--sp-2);
+    border-top: 1px solid var(--clr-border-100);
+  }
+  .page-btn {
+    width: 32px; height: 32px;
+    border-radius: var(--r-sm);
+    color: var(--clr-text-secondary);
+    display: grid; place-items: center;
+  }
+  .page-btn:hover { background: var(--clr-background-300); }
+  .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .page-current {
+    color: var(--clr-main-accent-300);
+    font-weight: 600;
+    padding: 0 var(--sp-3);
+    font-size: 13px;
+  }
+
+  /* ============================================================
+     PAGES
+     ============================================================ */
+  .page { display: none; }
+  .page.is-active { display: block; }
+
+  /* ============================================================
+     EMPTY / LOADING / ERROR STATES (placeholder; full styles next)
+     ============================================================ */
+  .empty {
+    padding: var(--sp-8) var(--sp-7);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: var(--sp-3);
+  }
+  .empty-icon {
+    width: 56px; height: 56px;
+    border-radius: var(--r-pill);
+    background: var(--clr-background-300);
+    color: var(--clr-text-tertiary);
+    display: grid; place-items: center;
+  }
+  .empty-icon i { font-size: 24px; }
+  .empty-title { font-size: 16px; font-weight: 600; color: var(--clr-text-primary); }
+  .empty-desc { font-size: 13px; color: var(--clr-text-tertiary); max-width: 44ch; }
+  .empty-cta { margin-top: var(--sp-3); }
+
+  /* Theme toggle */
+  .theme-toggle {
+    width: 36px; height: 36px;
+    border-radius: var(--r-pill);
+    color: var(--clr-text-secondary);
+    display: grid; place-items: center;
+  }
+  .theme-toggle:hover { background: var(--clr-background-300); color: var(--clr-text-primary); }
+
+  /* Show/hide via JS */
+  .hidden { display: none !important; }
+
+  /* ============================================================
+     SIDE PANEL (file detail drawer)
+     ============================================================ */
+  .panel-overlay {
+    position: fixed; inset: 0;
+    background: rgba(15, 27, 45, 0.32);
+    z-index: 90;
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--t-base);
+  }
+  .panel-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+  .side-panel {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: 440px; max-width: calc(100vw - 60px);
+    background: var(--clr-surface);
+    box-shadow: var(--shadow-panel);
+    transform: translateX(100%);
+    transition: transform var(--t-slow) cubic-bezier(0.32, 0.72, 0.16, 1);
+    z-index: 100;
+    display: flex; flex-direction: column;
+  }
+  .side-panel.is-open { transform: translateX(0); }
+  .panel-head {
+    padding: var(--sp-5);
+    border-bottom: 1px solid var(--clr-border-100);
+    display: flex; align-items: flex-start; gap: var(--sp-3);
+  }
+  .panel-head-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--r-md);
+    background: var(--clr-main-accent-50);
+    color: var(--clr-main-accent-300);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .panel-head-icon i { font-size: 22px; }
+  .panel-head-meta { flex: 1; min-width: 0; }
+  .panel-head-name {
+    font-size: 15px; font-weight: 600;
+    color: var(--clr-text-primary);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .panel-head-sub {
+    font-size: 12px; color: var(--clr-text-tertiary);
+    margin-top: 2px;
+  }
+  .panel-close {
+    width: 32px; height: 32px;
+    border-radius: var(--r-md);
+    color: var(--clr-text-tertiary);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .panel-close:hover { background: var(--clr-background-300); color: var(--clr-text-primary); }
+
+  .panel-actions {
+    padding: var(--sp-3) var(--sp-5);
+    border-bottom: 1px solid var(--clr-border-100);
+    display: flex; gap: 4px;
+    flex-wrap: wrap;
+  }
+  .panel-action {
+    height: 32px; padding: 0 var(--sp-3);
+    border-radius: var(--r-md);
+    color: var(--clr-text-secondary);
+    font-size: 12px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background var(--t-fast), color var(--t-fast);
+  }
+  .panel-action i { font-size: 14px; }
+  .panel-action:hover { background: var(--clr-background-300); color: var(--clr-text-primary); }
+  .panel-action.is-primary {
+    background: var(--clr-main-accent-300); color: white;
+  }
+  .panel-action.is-primary:hover { background: var(--clr-alt-blue-200); }
+  .panel-action.is-danger { color: var(--clr-error-300); }
+  .panel-action.is-danger:hover { background: var(--clr-error-100); }
+
+  .panel-body { flex: 1; overflow-y: auto; padding: var(--sp-4) var(--sp-5); }
+  .panel-section { margin-bottom: var(--sp-6); }
+  .panel-section-title {
+    font-size: 11px; font-weight: 600;
+    color: var(--clr-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--sp-3);
+  }
+  .meta-row {
+    display: grid; grid-template-columns: 110px 1fr;
+    gap: var(--sp-3);
+    padding: 8px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--clr-border-100);
+  }
+  .meta-row:last-child { border-bottom: none; }
+  .meta-key { color: var(--clr-text-tertiary); }
+  .meta-val { color: var(--clr-text-primary); font-weight: 500; }
+  .meta-val.tabular { font-variant-numeric: tabular-nums; }
+
+  .access-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .access-row {
+    display: flex; align-items: center; gap: var(--sp-3);
+    padding: 8px 10px;
+    border-radius: var(--r-md);
+    background: var(--clr-background-100);
+  }
+  .access-avatar {
+    width: 28px; height: 28px;
+    border-radius: var(--r-pill);
+    background: var(--clr-background-300);
+    color: var(--clr-text-secondary);
+    font-size: 11px; font-weight: 600;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .access-avatar.is-link { background: var(--clr-vis-link-bg); color: var(--clr-vis-link-fg); }
+  .access-info { flex: 1; min-width: 0; }
+  .access-name { font-size: 13px; font-weight: 500; color: var(--clr-text-primary); }
+  .access-sub { font-size: 11px; color: var(--clr-text-tertiary); }
+  .access-role { font-size: 12px; color: var(--clr-text-secondary); font-weight: 500; }
+
+  /* Access row — controls + revoked + confirming states */
+  .access-controls { display: flex; align-items: center; gap: 8px; }
+  .access-confirm-state { display: none; align-items: center; gap: 8px; }
+  .access-revoked-state { display: none; align-items: center; gap: 12px; }
+  .access-row.is-confirming .access-controls { display: none; }
+  .access-row.is-confirming .access-confirm-state { display: flex; }
+  .access-row.is-confirming { background: var(--clr-error-100); transition: background var(--t-fast); }
+  .access-row.is-revoked .access-controls { display: none; }
+  .access-row.is-revoked .access-revoked-state { display: flex; }
+  .access-row.is-revoked .access-name {
+    text-decoration: line-through;
+    color: var(--clr-text-tertiary);
+  }
+  .access-row.is-revoked .access-sub { color: var(--clr-text-muted); }
+  .access-row.is-revoked .access-avatar { opacity: 0.5; }
+
+  /* Inline bulk confirmation strip (replaces modal-over-modal) */
+  .bulk-confirm {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px;
+    background: var(--clr-error-100);
+    border: 1px solid var(--clr-error-300);
+    border-radius: var(--r-md);
+    margin-bottom: 12px;
+  }
+  .bulk-confirm.is-warning {
+    background: var(--clr-warning-100);
+    border-color: var(--clr-warning-300);
+  }
+  .bulk-confirm-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--r-md);
+    background: var(--clr-surface);
+    color: var(--clr-error-300);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .bulk-confirm.is-warning .bulk-confirm-icon { color: var(--clr-warning-300); }
+  .bulk-confirm-icon i { font-size: 16px; }
+  .bulk-confirm-text { flex: 1; min-width: 0; }
+  .bulk-confirm-title { font-size: 13px; font-weight: 600; color: var(--clr-text-primary); margin-bottom: 2px; }
+  .bulk-confirm-body { font-size: 12px; color: var(--clr-text-secondary); line-height: 1.4; }
+  .bulk-confirm-actions { display: flex; align-items: center; gap: 6px; }
+
+
+  .access-revoke {
+    height: 32px; padding: 0 10px;
+    font-size: 12px; font-weight: 600;
+    color: var(--clr-error-300);
+    background: transparent;
+    border-radius: var(--r-md);
+    transition: background var(--t-fast);
+  }
+  .access-revoke:hover { background: var(--clr-error-100); }
+
+  .access-regrant {
+    height: 32px; padding: 0 10px;
+    font-size: 12px; font-weight: 600;
+    color: var(--clr-main-accent-300);
+    background: transparent;
+    border-radius: var(--r-md);
+    transition: background var(--t-fast);
+  }
+  .access-regrant:hover { background: var(--clr-main-accent-50); }
+
+  /* Bulk actions menu */
+  .bulk-wrap { position: relative; }
+  .bulk-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 10px;
+    background: transparent;
+    border: 1px solid var(--clr-border-200);
+    border-radius: var(--r-pill);
+    color: var(--clr-text-secondary);
+    font-size: 12px; font-weight: 500;
+    transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+    cursor: pointer;
+  }
+  .bulk-btn:hover { background: var(--clr-background-200); color: var(--clr-text-primary); border-color: var(--clr-border-300); }
+  .bulk-btn i:first-child { font-size: 13px; color: var(--clr-warning-300); }
+  .bulk-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 230px;
+    display: none;
+  }
+  .bulk-menu.is-open { display: block; }
+
+  /* Person picker (reusable for future flows) */
+  .person-picker {
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-md);
+    max-height: 260px;
+    overflow-y: auto;
+    background: var(--clr-background-100);
+  }
+  .person-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--clr-border-100);
+    cursor: pointer;
+    transition: background var(--t-fast);
+  }
+  .person-row:last-child { border-bottom: none; }
+  .person-row:hover { background: var(--clr-main-accent-50); }
+  .person-row.is-selected {
+    background: var(--clr-main-accent-100);
+  }
+  .person-row .access-avatar { width: 32px; height: 32px; font-size: 12px; }
+  .person-row .person-name { font-size: 13px; font-weight: 600; color: var(--clr-text-primary); }
+  .person-row .person-sub { font-size: 11px; color: var(--clr-text-tertiary); margin-top: 1px; }
+  .person-row .person-check {
+    margin-left: auto;
+    color: var(--clr-main-accent-300);
+    display: none;
+  }
+  .person-row.is-selected .person-check { display: block; font-weight: 600; }
+
+  .activity-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .activity-row {
+    display: flex; align-items: flex-start; gap: var(--sp-3);
+    font-size: 13px;
+  }
+  .activity-icon {
+    width: 28px; height: 28px;
+    border-radius: var(--r-pill);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .activity-icon i { font-size: 13px; }
+  .activity-icon.act-upload { background: var(--clr-success-100); color: var(--clr-success-300); }
+  .activity-icon.act-share  { background: var(--clr-info-100);    color: var(--clr-info-300); }
+  .activity-icon.act-edit   { background: var(--clr-warning-100); color: var(--clr-warning-300); }
+  .activity-icon.act-view   { background: var(--clr-background-300); color: var(--clr-text-secondary); }
+  .activity-icon.act-revoke { background: var(--clr-error-100);   color: var(--clr-error-300); }
+  .activity-text { flex: 1; min-width: 0; }
+  .activity-msg { color: var(--clr-text-primary); line-height: 1.4; }
+  .activity-msg b { font-weight: 600; }
+  .activity-time { font-size: 11px; color: var(--clr-text-tertiary); margin-top: 2px; }
+
+  .panel-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--clr-main-accent-300);
+    font-size: 12px; font-weight: 500;
+    margin-top: var(--sp-3);
+  }
+  .panel-link:hover { text-decoration: underline; }
+
+  /* ============================================================
+     MODAL
+     ============================================================ */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(15, 27, 45, 0.40);
+    z-index: 110;
+    display: grid; place-items: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--t-base);
+    padding: var(--sp-4);
+  }
+  .modal-overlay.is-open { opacity: 1; pointer-events: auto; }
+  .modal {
+    background: var(--clr-surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 80px);
+    display: flex; flex-direction: column;
+    transform: scale(0.96);
+    transition: transform var(--t-base);
+  }
+  .modal-overlay.is-open .modal { transform: scale(1); }
+  .modal-head {
+    padding: var(--sp-5);
+    border-bottom: 1px solid var(--clr-border-100);
+    display: flex; align-items: flex-start; gap: var(--sp-3);
+  }
+  .modal-head-text { flex: 1; }
+  .modal-title { font-size: 16px; font-weight: 600; color: var(--clr-text-primary); }
+  .modal-subtitle { font-size: 12px; color: var(--clr-text-tertiary); margin-top: 4px; }
+  .modal-close {
+    width: 28px; height: 28px;
+    border-radius: var(--r-sm);
+    color: var(--clr-text-tertiary);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: var(--clr-background-300); color: var(--clr-text-primary); }
+  .modal-body { padding: var(--sp-5); overflow-y: auto; }
+  .modal-foot {
+    padding: var(--sp-4) var(--sp-5);
+    border-top: 1px solid var(--clr-border-100);
+    display: flex; justify-content: flex-end; gap: var(--sp-2);
+  }
+
+  /* Form fields in modal */
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--sp-4); }
+  .field-label { font-size: 12px; font-weight: 500; color: var(--clr-text-secondary); }
+  .field-label .req { color: var(--clr-error-300); }
+  .field-input {
+    height: 40px; padding: 0 var(--sp-3);
+    border: 1px solid var(--clr-border-200);
+    background: var(--clr-surface);
+    border-radius: var(--r-md);
+    color: var(--clr-text-primary); font-size: 14px;
+    transition: border-color var(--t-fast);
+  }
+  .field-input:focus { border-color: var(--clr-main-accent-300); outline: none; }
+  .field-input::placeholder { color: var(--clr-text-muted); }
+  .field-help { font-size: 11px; color: var(--clr-text-tertiary); }
+
+  /* Upload dropzone */
+  .dropzone {
+    border: 2px dashed var(--clr-border-200);
+    border-radius: var(--r-lg);
+    padding: var(--sp-7);
+    text-align: center;
+    background: var(--clr-background-100);
+    transition: border-color var(--t-fast), background var(--t-fast);
+    cursor: pointer;
+  }
+  .dropzone:hover { border-color: var(--clr-main-accent-300); background: var(--clr-main-accent-50); }
+  .dropzone-icon {
+    width: 48px; height: 48px; margin: 0 auto var(--sp-3);
+    border-radius: var(--r-pill);
+    background: var(--clr-surface); border: 1px solid var(--clr-border-100);
+    display: grid; place-items: center;
+    color: var(--clr-text-secondary);
+  }
+  .dropzone-icon i { font-size: 22px; }
+  .dropzone-title { font-size: 14px; font-weight: 500; color: var(--clr-text-primary); margin-bottom: 4px; }
+  .dropzone-help { font-size: 12px; color: var(--clr-text-tertiary); }
+
+  /* Share modal pieces */
+  .share-target {
+    display: flex; align-items: center; gap: var(--sp-3);
+    padding: var(--sp-3);
+    background: var(--clr-background-100);
+    border-radius: var(--r-md);
+    border: 1px solid var(--clr-border-100);
+    margin-bottom: var(--sp-4);
+  }
+  .share-target-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--r-md);
+    background: var(--clr-main-accent-100);
+    color: var(--clr-main-accent-300);
+    display: grid; place-items: center;
+  }
+  .share-target-icon i { font-size: 16px; }
+  .share-target-info { flex: 1; min-width: 0; }
+  .share-target-name { font-size: 13px; font-weight: 600; color: var(--clr-text-primary); }
+  .share-target-meta { font-size: 11px; color: var(--clr-text-tertiary); }
+
+  .invite-row { display: flex; gap: var(--sp-2); }
+  .invite-row .field-input { flex: 1; }
+  .role-select {
+    height: 40px; padding: 0 28px 0 var(--sp-3);
+    border: 1px solid var(--clr-border-200);
+    border-radius: var(--r-md);
+    color: var(--clr-text-primary);
+    font-size: 13px; font-weight: 500;
+    background: var(--clr-surface);
+    cursor: pointer;
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--clr-text-tertiary) 50%), linear-gradient(135deg, var(--clr-text-tertiary) 50%, transparent 50%);
+    background-position: calc(100% - 14px) 16px, calc(100% - 9px) 16px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  /* Move modal (folder picker) */
+  .picker-list {
+    max-height: 320px; overflow-y: auto;
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-md);
+    background: var(--clr-background-100);
+  }
+  .picker-group-label {
+    padding: 8px var(--sp-3);
+    font-size: 11px; font-weight: 600;
+    color: var(--clr-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--clr-background-200);
+    border-bottom: 1px solid var(--clr-border-100);
+  }
+  .picker-row {
+    padding: 10px var(--sp-3);
+    display: flex; align-items: center; gap: var(--sp-2);
+    cursor: pointer;
+    border-bottom: 1px solid var(--clr-border-100);
+    transition: background var(--t-fast);
+    font-size: 13px;
+  }
+  .picker-row:hover { background: var(--clr-main-accent-50); }
+  .picker-row:last-child { border-bottom: none; }
+  .picker-row i { color: var(--clr-main-accent-300); font-size: 16px; }
+  .picker-row.is-selected { background: var(--clr-main-accent-100); }
+
+  /* ============================================================
+     POPOVER MENUS (+ New, kebab)
+     ============================================================ */
+  .popover {
+    position: absolute;
+    min-width: 200px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-md);
+    padding: 6px;
+    z-index: 80;
+    display: none;
+  }
+  .popover.is-open { display: block; }
+  .pop-item {
+    display: flex; align-items: center; gap: var(--sp-2);
+    padding: 8px 10px;
+    border-radius: var(--r-sm);
+    color: var(--clr-text-primary);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; width: 100%; text-align: left;
+    transition: background var(--t-fast);
+  }
+  .pop-item:hover { background: var(--clr-background-200); }
+  .pop-item i { font-size: 16px; color: var(--clr-text-secondary); width: 16px; }
+  .pop-item.is-danger { color: var(--clr-error-300); }
+  .pop-item.is-danger:hover { background: var(--clr-error-100); }
+  .pop-divider { height: 1px; background: var(--clr-border-100); margin: 4px 0; }
+
+  /* ============================================================
+     TOAST
+     ============================================================ */
+  .toast-stack {
+    position: fixed; bottom: var(--sp-5); right: var(--sp-5);
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    z-index: 200;
+  }
+  .toast {
+    background: var(--clr-text-primary); color: white;
+    padding: 12px 16px; border-radius: var(--r-md);
+    font-size: 13px; font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; gap: var(--sp-2);
+    min-width: 280px; max-width: 420px;
+    animation: toastIn var(--t-base);
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .toast.is-success { background: var(--clr-success-300); }
+  .toast.is-error { background: var(--clr-error-300); }
+  .toast.is-info  { background: var(--clr-main-accent-300); }
+  .toast i { font-size: 16px; }
+  .toast .toast-close {
+    margin-left: auto; opacity: 0.8; cursor: pointer;
+  }
+
+  /* ============================================================
+     SKELETON
+     ============================================================ */
+  .sk { background: linear-gradient(90deg, var(--clr-background-300) 0%, var(--clr-background-200) 50%, var(--clr-background-300) 100%); background-size: 200% 100%; border-radius: var(--r-sm); animation: skShimmer 1.4s ease infinite; }
+  @keyframes skShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .sk-line { height: 12px; }
+  .sk-name { width: 60%; }
+  .sk-tag  { width: 56px; height: 22px; border-radius: var(--r-sm); }
+  .sk-vis  { width: 110px; height: 22px; border-radius: var(--r-sm); }
+  .sk-dt   { width: 80px; }
+  .sk-own  { width: 120px; }
+
+  /* ============================================================
+     AUDIT LOG TABLE
+     ============================================================ */
+  .audit-action {
+    display: flex; align-items: center; gap: var(--sp-2);
+    font-weight: 500;
+  }
+  .audit-icon {
+    width: 28px; height: 28px;
+    border-radius: var(--r-pill);
+    display: grid; place-items: center;
+  }
+  .audit-icon i { font-size: 13px; }
+
+  /* Templates page specifics */
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--sp-4);
+  }
+  .template-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-100);
+    border-radius: var(--r-lg);
+    padding: var(--sp-5);
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    cursor: pointer;
+  }
+  .template-card:hover { border-color: var(--clr-main-accent-300); box-shadow: var(--shadow-md); }
+  .template-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: var(--sp-3);
+  }
+  .template-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--r-md);
+    background: var(--clr-main-accent-100);
+    color: var(--clr-main-accent-300);
+    display: grid; place-items: center;
+  }
+  .template-icon i { font-size: 18px; }
+  .template-star {
+    width: 32px; height: 32px;
+    border-radius: var(--r-pill);
+    display: grid; place-items: center;
+    color: var(--clr-text-tertiary);
+  }
+  .template-star.is-fav { color: var(--clr-warning-300); }
+  .template-star:hover { background: var(--clr-background-300); }
+  .template-name { font-size: 15px; font-weight: 600; color: var(--clr-text-primary); margin-bottom: 4px; }
+  .template-desc { font-size: 12px; color: var(--clr-text-tertiary); line-height: 1.5; margin-bottom: var(--sp-3); min-height: 36px; }
+  .template-meta {
+    display: flex; align-items: center; gap: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--clr-border-100);
+    font-size: 11px; color: var(--clr-text-tertiary);
+  }
+  .template-meta-stat { display: inline-flex; align-items: center; gap: 4px; }
+  .template-meta-stat b { color: var(--clr-text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ============================================================
+     KIT-SHARE BANNER (shown inside template-seeded folder)
+     ============================================================ */
+  .kit-banner {
+    display: flex; align-items: center; gap: var(--sp-4);
+    padding: var(--sp-4) var(--sp-5);
+    background: linear-gradient(135deg, var(--clr-main-accent-50) 0%, var(--clr-main-accent-100) 100%);
+    border: 1px solid var(--clr-main-accent-200);
+    border-radius: var(--r-lg);
+    margin-bottom: var(--sp-5);
+  }
+  .kit-banner-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--r-md);
+    background: var(--clr-main-accent-300);
+    color: white;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .kit-banner-icon i { font-size: 22px; }
+  .kit-banner-text {
+    flex: 1; font-size: 13px;
+    color: var(--clr-text-primary);
+    line-height: 1.5;
+  }
+  .kit-banner-text b { font-weight: 600; display: block; margin-bottom: 2px; color: var(--clr-text-primary); }
+
+  /* ============================================================
+     ADD HOUSEHOLD WIZARD (preview)
+     ============================================================ */
+  .wizard-stepper {
+    display: flex; align-items: center; gap: 8px;
+    padding: 16px var(--sp-5);
+    border-bottom: 1px solid var(--clr-border-100);
+  }
+  .step {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--clr-text-tertiary);
+    font-size: 12px; font-weight: 500;
+  }
+  .step-dot {
+    width: 22px; height: 22px;
+    border-radius: var(--r-pill);
+    background: var(--clr-background-200);
+    color: var(--clr-text-tertiary);
+    border: 1px solid var(--clr-border-200);
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step.is-active .step-dot {
+    background: var(--clr-main-accent-300);
+    color: white;
+    border-color: var(--clr-main-accent-300);
+  }
+  .step.is-active .step-label { color: var(--clr-text-primary); font-weight: 600; }
+  .step.is-done .step-dot {
+    background: var(--clr-main-accent-300);
+    color: white;
+    border-color: var(--clr-main-accent-300);
+  }
+  .step.is-done .step-dot::before {
+    content: '✓'; font-size: 11px;
+  }
+  .step.is-done .step-dot { font-size: 0; }
+  .step.is-done .step-label { color: var(--clr-text-secondary); }
+  .step-line {
+    flex: 1; height: 1px; background: var(--clr-border-200); min-width: 24px;
+  }
+
+  .tpl-picker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tpl-option {
+    position: relative;
+    text-align: left;
+    padding: var(--sp-4);
+    border: 1px solid var(--clr-border-200);
+    border-radius: var(--r-lg);
+    background: var(--clr-surface);
+    transition: border-color var(--t-fast), background var(--t-fast);
+    cursor: pointer;
+  }
+  .tpl-option:hover { border-color: var(--clr-main-accent-300); }
+  .tpl-option.is-selected {
+    border-color: var(--clr-main-accent-300);
+    background: var(--clr-main-accent-50);
+    box-shadow: 0 0 0 1px var(--clr-main-accent-300) inset;
+  }
+  .tpl-option-check {
+    position: absolute; top: 12px; right: 12px;
+    width: 20px; height: 20px;
+    border-radius: var(--r-pill);
+    background: var(--clr-main-accent-300);
+    color: white;
+    display: none; place-items: center;
+    font-size: 11px;
+  }
+  .tpl-option.is-selected .tpl-option-check { display: grid; }
+  .tpl-option-icon {
+    width: 36px; height: 36px;
+    border-radius: var(--r-md);
+    background: var(--clr-main-accent-100);
+    color: var(--clr-main-accent-300);
+    display: grid; place-items: center;
+    margin-bottom: 8px;
+  }
+  .tpl-option-icon i { font-size: 18px; }
+  .tpl-option-name { font-size: 13px; font-weight: 600; color: var(--clr-text-primary); margin-bottom: 4px; }
+  .tpl-option-meta { font-size: 11px; color: var(--clr-text-tertiary); line-height: 1.4; }
+
+  /* Banner / inline notice */
+  .notice {
+    display: flex; align-items: flex-start; gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--clr-info-100);
+    border-left: 3px solid var(--clr-info-300);
+    border-radius: var(--r-md);
+    font-size: 13px; color: var(--clr-text-primary);
+    margin-bottom: var(--sp-5);
+  }
+  .notice i { color: var(--clr-info-300); font-size: 18px; margin-top: 1px; }
+  .notice b { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ===========================================================
+     TOP HEADER
+     =========================================================== -->
+<header class="app-header" role="banner">
+  <a href="#" class="brand-mark" aria-label="Income Lab home">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer hexagon (pointy-top) -->
+      <path d="M18 2.5 L31.857 10.5 L31.857 25.5 L18 33.5 L4.143 25.5 L4.143 10.5 Z"
+            stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Three internal lines forming 3D-cube faces (top, bottom-right, bottom-left to center) -->
+      <path d="M18 2.5 L18 18 M31.857 25.5 L18 18 M4.143 25.5 L18 18"
+            stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+
+  <button class="group-pill" id="groupPill" aria-label="Switch group">
+    <span class="group-name">Spangenberg Wealth</span>
+    <i class="uil uil-angle-down"></i>
+  </button>
+
+  <nav class="top-tabs" aria-label="File Vault sections" id="vaultTabs">
+    <a href="#" class="top-tab is-active" data-tab="files">Files</a>
+    <a href="#" class="top-tab" data-tab="templates">Templates</a>
+    <a href="#" class="top-tab" data-tab="audit">Audit Logs</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <i class="uil uil-moon"></i>
+    </button>
+    <button class="help-pill" aria-label="Help"><i class="uil uil-question"></i></button>
+    <button class="icon-btn apps-btn" id="appsLauncherBtn" aria-label="Apps launcher" title="Switch app">
+      <i class="uil uil-apps"></i>
+    </button>
+    <button class="icon-btn" aria-label="Notifications">
+      <i class="uil uil-bell"></i>
+      <span class="dot-badge">3</span>
+    </button>
+    <button class="avatar" aria-label="Erik Spangenberg">ES</button>
+  </div>
+</header>
+
+<!-- Apps Launcher dropdown panel -->
+<div class="apps-panel" id="appsPanel" role="dialog" aria-label="Apps launcher" aria-hidden="true">
+  <div class="apps-panel-head">
+    <i class="uil uil-apps"></i>
+    <span>Apps Launcher</span>
+    <i class="uil uil-info-circle apps-info" title="Switch between Income Lab apps"></i>
+  </div>
+  <div class="apps-grid">
+    <button class="app-tile" data-app="incomelab">
+      <div class="app-tile-icon il-app"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z" fill="currentColor"/></svg></div>
+      <div class="app-tile-name">Income Lab</div>
+      <div class="app-tile-desc">Planning workspace</div>
+    </button>
+    <button class="app-tile" data-app="penny">
+      <div class="app-tile-icon penny-app"><i class="uil uil-comment-alt-message"></i></div>
+      <span class="app-pill app-pill-beta">BETA</span>
+      <div class="app-tile-name">Ask Penny™</div>
+      <div class="app-tile-desc">AI Paraplanner</div>
+    </button>
+    <button class="app-tile is-active" data-app="vault">
+      <div class="app-tile-icon vault-app"><i class="uil uil-folder-heart"></i></div>
+      <span class="app-pill app-pill-new">NEW</span>
+      <div class="app-tile-check"><i class="uil uil-check"></i></div>
+      <div class="app-tile-name">File Vault</div>
+      <div class="app-tile-desc">Client files &amp; templates</div>
+    </button>
+    <button class="app-tile" data-app="wealthwatch">
+      <div class="app-tile-icon wealth-app"><i class="uil uil-chart-line"></i></div>
+      <span class="app-pill app-pill-new">NEW</span>
+      <div class="app-tile-name">Wealth Watch</div>
+      <div class="app-tile-desc">Segments &amp; planning</div>
+    </button>
+    <button class="app-tile" data-app="portal">
+      <div class="app-tile-icon portal-app"><i class="uil uil-globe"></i></div>
+      <span class="app-pill app-pill-beta">BETA</span>
+      <div class="app-tile-name">Client Portal</div>
+      <div class="app-tile-desc">Client-facing experience</div>
+    </button>
+    <button class="app-tile" data-app="firm">
+      <div class="app-tile-icon firm-app"><i class="uil uil-building"></i></div>
+      <div class="app-tile-check"><i class="uil uil-check"></i></div>
+      <div class="app-tile-name">Firm Management</div>
+      <div class="app-tile-desc">Billing &amp; members</div>
+    </button>
+  </div>
+</div>
+
+<!-- ===========================================================
+     APP BODY
+     =========================================================== -->
+<div class="app-body">
+
+  <!-- Side rail (Vault scope filters) -->
+  <aside class="side-rail" id="sideRail" aria-label="Vault filters">
+    <button class="rail-btn is-active" data-rail="all" aria-label="All Files">
+      <i class="uil uil-folder"></i>
+      <span class="rail-tip">All Files</span>
+    </button>
+    <button class="rail-btn" data-rail="recent" aria-label="Recent">
+      <i class="uil uil-history"></i>
+      <span class="rail-tip">Recent</span>
+    </button>
+    <button class="rail-btn" data-rail="shared" aria-label="Shared">
+      <i class="uil uil-share-alt"></i>
+      <span class="rail-tip">Shared</span>
+    </button>
+    <button class="rail-btn" data-rail="favorites" aria-label="Favorites">
+      <i class="uil uil-favorite"></i>
+      <span class="rail-tip">Favorites</span>
+    </button>
+    <div class="rail-divider"></div>
+    <button class="rail-btn" data-rail="trash" aria-label="Trash">
+      <i class="uil uil-trash-alt"></i>
+      <span class="rail-tip">Trash</span>
+    </button>
+  </aside>
+
+  <main class="main-area">
+
+    <div class="main-scroll" id="mainScroll">
+
+      <!-- =====================================================
+           FILES PAGE
+           ===================================================== -->
+      <section class="page is-active" data-page="files">
+
+        <!-- Page header -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Files</h1>
+          </div>
+          <div class="page-actions">
+            <div class="split-btn">
+              <button class="btn btn-primary btn-lg" id="newBtn">
+                <i class="uil uil-plus"></i> New
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-file"></i> Files</div>
+            <div class="kpi-value tabular">1,284</div>
+            <div class="kpi-meta">across <span class="tabular">17</span> households</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-share-alt"></i> Shared</div>
+            <div class="kpi-value tabular is-good">42</div>
+            <div class="kpi-meta"><span class="delta-up">+6</span> this week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-history"></i> Recent activity</div>
+            <div class="kpi-value tabular is-info">128</div>
+            <div class="kpi-meta">events in last 7 days</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-database"></i> Storage</div>
+            <div class="kpi-value tabular">3.7<span class="unit">GB</span></div>
+            <div class="kpi-meta">of 50 GB used</div>
+          </div>
+        </div>
+
+        <!-- Kit-share banner — shown when drilled into a template-seeded folder -->
+        <div class="kit-banner" id="kitBanner" style="display:none;">
+          <div class="kit-banner-icon">
+            <i class="uil uil-envelope-send"></i>
+          </div>
+          <div class="kit-banner-text">
+            <b>This folder was seeded from the <span id="kitBannerTpl">Standard Onboarding</span> template.</b>
+            Send the whole kit to the client in one move — a single link that gives them view access to all <span id="kitBannerCount">4</span> files.
+          </div>
+          <button class="btn btn-primary" onclick="window.openKitShare()"><i class="uil uil-share-alt"></i> Send kit to client</button>
+        </div>
+
+        <!-- Files content card -->
+        <div class="card" id="filesCard">
+
+          <div class="filter-bar">
+            <div class="filter-left">
+              <div class="crumb-row">
+                <select class="to-dropdown" data-dropdown-class="dropdown-house" id="householdSelect">
+                  <option>Carter Household</option>
+                  <option>Spangenberg Household</option>
+                  <option>Smith Household</option>
+                  <option>Johnson Family Trust</option>
+                  <option>Anderson Household</option>
+                  <option>— All Households —</option>
+                </select>
+                <span class="crumb-sep">›</span>
+                <div class="crumb-path" id="crumbPath">
+                  <a href="#" class="crumb-pill is-current"><i class="uil uil-folder"></i> Files</a>
+                </div>
+              </div>
+            </div>
+            <div class="filter-right">
+              <div class="search">
+                <i class="uil uil-search"></i>
+                <input type="text" id="searchInput" placeholder="Search files and folders" />
+              </div>
+              <div class="items-per-page">
+                <span>Items per page:</span>
+                <select class="to-dropdown" data-dropdown-class="dropdown-ipp">
+                  <option>25</option><option>50</option><option>100</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-name"><span class="sort">Name <i class="uil uil-arrow-up"></i></span></th>
+                  <th><span class="sort">Size</span></th>
+                  <th><span class="sort">User</span></th>
+                  <th><span class="sort" id="dateColLabel">Modified On</span></th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="filesBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button class="page-btn" disabled aria-label="Previous"><i class="uil uil-angle-left"></i></button>
+            <span class="page-current">Page 1 of 1</span>
+            <button class="page-btn" disabled aria-label="Next"><i class="uil uil-angle-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TEMPLATES PAGE
+           ===================================================== -->
+      <section class="page" data-page="templates">
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Templates</h1>
+            <p class="page-subtitle">Starter kits that seed each new household at creation. Click a template to see its contents, edit it, or use it when creating a new household.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary btn-lg" onclick="window.openModal('addHousehold')"><i class="uil uil-plus-circle"></i> Add household</button>
+            <button class="btn btn-primary btn-lg" id="newTemplateBtn"><i class="uil uil-plus"></i> New template</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip col-3">
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-copy"></i> Templates</div>
+            <div class="kpi-value tabular">6</div>
+            <div class="kpi-meta">across the firm</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-users-alt"></i> Households using</div>
+            <div class="kpi-value tabular is-good">14</div>
+            <div class="kpi-meta">of <span class="tabular">17</span> created from templates</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-clock"></i> Last updated</div>
+            <div class="kpi-value" style="font-size:18px;">Apr 5, 2026</div>
+            <div class="kpi-meta">Onboarding Templates</div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <i class="uil uil-info-circle"></i>
+          <div><b>Templates apply once, at household creation.</b> Picking a template during Add Household copies its files into the new household's Vault. After that, the copies live independently — editing this template doesn't affect existing households, and a template can't be re-applied to a household that already exists.</div>
+        </div>
+
+        <div class="view-toolbar">
+          <div class="view-toolbar-count"><span id="tplCountLabel">6</span> templates</div>
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button class="view-toggle-btn is-active" data-view="grid" onclick="window.setTplView('grid')" aria-label="Grid view" title="Grid view"><i class="uil uil-apps"></i></button>
+            <button class="view-toggle-btn" data-view="list" onclick="window.setTplView('list')" aria-label="List view" title="List view"><i class="uil uil-list-ul"></i></button>
+          </div>
+        </div>
+
+        <div class="templates-grid" id="templatesGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="card" id="templatesList" style="display:none;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-name"><span class="sort">Name</span></th>
+                <th><span class="sort">Files</span></th>
+                <th><span class="sort">Used by</span></th>
+                <th><span class="sort">Last updated</span></th>
+                <th><span class="sort">Author</span></th>
+                <th class="col-actions"></th>
+              </tr>
+            </thead>
+            <tbody id="templatesListBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TEMPLATE DETAIL PAGE (drill-in from a template card)
+           ===================================================== -->
+      <section class="page" data-page="templateDetail">
+
+        <div class="page-header">
+          <div>
+            <div class="crumb-row" style="margin-bottom: 8px;">
+              <a href="#" class="crumb-pill" onclick="window.exitTemplateDetail();return false;"><i class="uil uil-angle-left"></i> Templates</a>
+            </div>
+            <h1 class="page-title" id="tplDetailName">Standard Onboarding</h1>
+            <p class="page-subtitle" id="tplDetailDesc">Welcome email, discovery checklist, risk assessment guide, fee schedule.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-lg"><i class="uil uil-archive"></i> Archive</button>
+            <button class="btn btn-secondary btn-lg"><i class="uil uil-copy-alt"></i> Duplicate</button>
+            <button class="btn btn-secondary btn-lg"><i class="uil uil-edit-alt"></i> Edit</button>
+            <button class="btn btn-primary btn-lg" onclick="window.openModal('addHousehold')"><i class="uil uil-plus"></i> Use this template</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip col-3">
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-file"></i> Files</div>
+            <div class="kpi-value tabular" id="tplDetailFiles">4</div>
+            <div class="kpi-meta">in this template</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-users-alt"></i> Households using</div>
+            <div class="kpi-value tabular is-good" id="tplDetailUsed">14</div>
+            <div class="kpi-meta">created from this template</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-clock"></i> Last updated</div>
+            <div class="kpi-value" style="font-size:18px;" id="tplDetailUpdated">Apr 5, 2026</div>
+            <div class="kpi-meta">by Justin Smith</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="filter-bar">
+            <div class="filter-left">
+              <span style="font-size:13px;font-weight:600;color:var(--clr-text-primary);">Files in this template</span>
+              <span style="font-size:12px;color:var(--clr-text-tertiary);margin-left:8px;">Edits propagate to <b>new</b> households only — never to existing ones.</span>
+            </div>
+            <div class="filter-right">
+              <button class="btn btn-ghost btn-sm"><i class="uil uil-plus"></i> Add file</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-name"><span class="sort">Name</span></th>
+                  <th><span class="sort">Type</span></th>
+                  <th><span class="sort">Last Updated</span></th>
+                  <th><span class="sort">Edited by</span></th>
+                  <th class="col-actions"></th>
+                </tr>
+              </thead>
+              <tbody id="tplDetailFilesBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-left">
+              <span style="font-size:13px;font-weight:600;color:var(--clr-text-primary);">Used in</span>
+              <span style="font-size:12px;color:var(--clr-text-tertiary);margin-left:8px;">Households that were seeded from this template at creation.</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-name"><span class="sort">Household</span></th>
+                  <th><span class="sort">Created on</span></th>
+                  <th><span class="sort">Created by</span></th>
+                  <th class="col-actions"></th>
+                </tr>
+              </thead>
+              <tbody id="tplDetailUsage">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           AUDIT LOGS PAGE
+           ===================================================== -->
+      <section class="page" data-page="audit">
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Audit Logs</h1>
+            <p class="page-subtitle">Track file and sharing activity across the firm. Useful for compliance reviews, client questions, and confirming what changed.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary btn-lg"><i class="uil uil-export"></i> Export CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-list-ul"></i> Total events</div>
+            <div class="kpi-value tabular">2,418</div>
+            <div class="kpi-meta">last 90 days</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-calendar-alt"></i> This week</div>
+            <div class="kpi-value tabular is-info">128</div>
+            <div class="kpi-meta"><span class="delta-up">+12%</span> vs last week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-share-alt"></i> Sharing events</div>
+            <div class="kpi-value tabular is-good">34</div>
+            <div class="kpi-meta">links created &amp; revoked</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="uil uil-user-circle"></i> Active users</div>
+            <div class="kpi-value tabular">8</div>
+            <div class="kpi-meta">advisors with activity</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-left">
+              <select class="to-dropdown" data-dropdown-class="dropdown-filter">
+                <option>All time</option><option>Last 24 hours</option><option>Last 7 days</option><option>Last 30 days</option><option>Last 90 days</option>
+              </select>
+              <select class="to-dropdown" data-dropdown-class="dropdown-filter">
+                <option>All actions</option><option>Uploads</option><option>Downloads</option><option>Shares</option><option>Renames</option><option>Deletions</option>
+              </select>
+              <select class="to-dropdown" data-dropdown-class="dropdown-filter">
+                <option>All users</option><option>Erik Spangenberg</option><option>Susan Taylor</option><option>Alex Johnson</option><option>System</option>
+              </select>
+              <select class="to-dropdown" data-dropdown-class="dropdown-filter">
+                <option>All households</option><option>Carter Household</option><option>Spangenberg Household</option><option>Smith Household</option>
+              </select>
+            </div>
+            <div class="filter-right">
+              <div class="search">
+                <i class="uil uil-search"></i>
+                <input type="text" placeholder="Search audit logs" />
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Filename</th>
+                  <th>Size</th>
+                  <th>User</th>
+                  <th>Client IP</th>
+                  <th>Date &amp; time</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button class="page-btn" disabled aria-label="Previous"><i class="uil uil-angle-left"></i></button>
+            <span class="page-current">Page 1 of 24</span>
+            <button class="page-btn" aria-label="Next"><i class="uil uil-angle-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.main-scroll -->
+  </main>
+</div><!-- /.app-body -->
+
+<!-- ===========================================================
+     SIDE PANEL: File detail
+     =========================================================== -->
+<div class="panel-overlay" id="panelOverlay" aria-hidden="true"></div>
+<aside class="side-panel" id="sidePanel" role="dialog" aria-label="File details" aria-hidden="true">
+  <div class="panel-head">
+    <div class="panel-head-icon"><i class="uil uil-file-alt" id="panelIcon"></i></div>
+    <div class="panel-head-meta">
+      <div class="panel-head-name" id="panelName">2026 Annual Review.pdf</div>
+      <div class="panel-head-sub" id="panelSub">PDF · 2.4 MB · Carter Household</div>
+    </div>
+    <button class="panel-close" id="panelClose" aria-label="Close"><i class="uil uil-times"></i></button>
+  </div>
+
+  <div class="panel-body">
+    <div class="panel-section">
+      <div class="panel-section-title">Access</div>
+      <div class="access-list">
+        <div class="access-row">
+          <div class="access-avatar owner-system"><i class="uil uil-cog" style="font-size:13px;color:white;"></i></div>
+          <div class="access-info">
+            <div class="access-name">Erik Spangenberg</div>
+            <div class="access-sub">erik@incomelab.com</div>
+          </div>
+          <div class="access-role">Owner</div>
+        </div>
+        <div class="access-row">
+          <div class="access-avatar is-link"><i class="uil uil-link" style="font-size:14px;"></i></div>
+          <div class="access-info">
+            <div class="access-name">Anyone with the link</div>
+            <div class="access-sub">View only · created Apr 6, 2026</div>
+          </div>
+          <div class="access-role">Viewer</div>
+        </div>
+        <div class="access-row">
+          <div class="access-avatar">SJ</div>
+          <div class="access-info">
+            <div class="access-name">Sarah Jenkins</div>
+            <div class="access-sub">sarah.j@incomelab.com</div>
+          </div>
+          <div class="access-role">Editor</div>
+        </div>
+      </div>
+      <a href="#" class="panel-link" data-modal-open="share">Manage access <i class="uil uil-arrow-right"></i></a>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Details</div>
+      <div class="meta-row"><div class="meta-key">Type</div><div class="meta-val" id="panelMetaType">PDF</div></div>
+      <div class="meta-row"><div class="meta-key">Size</div><div class="meta-val tabular" id="panelMetaSize">2.4 MB</div></div>
+      <div class="meta-row"><div class="meta-key">Household</div><div class="meta-val" id="panelMetaHouse">Carter Household</div></div>
+      <div class="meta-row"><div class="meta-key">Folder</div><div class="meta-val">Files / root</div></div>
+      <div class="meta-row"><div class="meta-key">Owner</div><div class="meta-val" id="panelMetaOwner">Elle Johnson</div></div>
+      <div class="meta-row"><div class="meta-key">Created</div><div class="meta-val tabular">Mar 28, 2026</div></div>
+      <div class="meta-row"><div class="meta-key">Last modified</div><div class="meta-val tabular" id="panelMetaUpdated">Apr 6, 2026</div></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Recent activity</div>
+      <div class="activity-list">
+        <div class="activity-row">
+          <div class="activity-icon act-share"><i class="uil uil-link"></i></div>
+          <div class="activity-text">
+            <div class="activity-msg"><b>Erik Spangenberg</b> created a view-only link</div>
+            <div class="activity-time">Today at 2:14 PM</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div class="activity-icon act-edit"><i class="uil uil-edit-alt"></i></div>
+          <div class="activity-text">
+            <div class="activity-msg"><b>Elle Johnson</b> renamed from "2026 Q1 Review.pdf"</div>
+            <div class="activity-time">Apr 6, 2026 at 9:48 AM</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div class="activity-icon act-view"><i class="uil uil-eye"></i></div>
+          <div class="activity-text">
+            <div class="activity-msg"><b>Sarah Jenkins</b> viewed the file</div>
+            <div class="activity-time">Apr 5, 2026 at 11:22 AM</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div class="activity-icon act-upload"><i class="uil uil-cloud-upload"></i></div>
+          <div class="activity-text">
+            <div class="activity-msg"><b>Elle Johnson</b> uploaded the file</div>
+            <div class="activity-time">Mar 28, 2026 at 4:03 PM</div>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="panel-link" onclick="window.goToAudit(event)">View all in Audit Logs <i class="uil uil-arrow-right"></i></a>
+    </div>
+  </div>
+</aside>
+
+<!-- ===========================================================
+     MODALS
+     =========================================================== -->
+<!-- Share Access -->
+<div class="modal-overlay" data-modal="share" aria-hidden="true">
+  <div class="modal" role="dialog" aria-labelledby="shareTitle">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title" id="shareTitle">Share access</div>
+        <div class="modal-subtitle">Grant access by inviting people or by sharing a link.</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Close"><i class="uil uil-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="share-target">
+        <div class="share-target-icon"><i class="uil uil-file-alt"></i></div>
+        <div class="share-target-info">
+          <div class="share-target-name" id="shareTargetName">2026 Annual Review.pdf</div>
+          <div class="share-target-meta">PDF · Carter Household</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Invite people</label>
+        <div class="invite-row">
+          <input type="email" class="field-input" placeholder="name@email.com — clients, advisors, anyone" />
+          <select class="to-dropdown" data-dropdown-class="dropdown-role">
+            <option>Viewer</option><option>Editor</option>
+          </select>
+        </div>
+        <div class="field-help">Recipients will get a link by email. No Income Lab login required.</div>
+      </div>
+
+      <div class="access-header" id="accessHeader" style="display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px;">
+        <div class="panel-section-title" style="margin:0;">People with access</div>
+        <div class="bulk-wrap">
+          <button class="bulk-btn" id="bulkActionsBtn" onclick="event.stopPropagation();window.toggleBulkMenu();">
+            <i class="uil uil-bolt"></i> Bulk actions <i class="uil uil-angle-down" style="font-size:14px;"></i>
+          </button>
+          <div class="popover bulk-menu" id="bulkMenu">
+            <button class="pop-item" onclick="window.startBulkConfirm('readonly')"><i class="uil uil-eye"></i> Make read-only</button>
+            <button class="pop-item" onclick="window.startBulkConfirm('external')"><i class="uil uil-shield-slash"></i> Revoke external access</button>
+            <div class="pop-divider"></div>
+            <button class="pop-item is-danger" onclick="window.startBulkConfirm('all')"><i class="uil uil-exclamation-triangle"></i> Revoke all access</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline bulk confirmation strip (replaces modal-over-modal) -->
+      <div class="bulk-confirm" id="bulkConfirm" style="display:none;">
+        <div class="bulk-confirm-icon" id="bcIcon"><i class="uil uil-exclamation-triangle"></i></div>
+        <div class="bulk-confirm-text">
+          <div class="bulk-confirm-title" id="bcTitle">Revoke all access?</div>
+          <div class="bulk-confirm-body" id="bcBody">Body text.</div>
+        </div>
+        <div class="bulk-confirm-actions">
+          <button class="btn btn-ghost btn-sm" onclick="window.cancelBulkInline()">Cancel</button>
+          <button class="btn btn-danger btn-sm" id="bcConfirmBtn" onclick="window.confirmBulkInline()">Confirm</button>
+        </div>
+      </div>
+
+      <div class="access-list" id="accessListContainer">
+        <div class="access-row" data-person="owner">
+          <div class="access-avatar owner-system"><i class="uil uil-cog" style="font-size:13px;color:white;"></i></div>
+          <div class="access-info">
+            <div class="access-name">Erik Spangenberg</div>
+            <div class="access-sub">erik@incomelab.com</div>
+          </div>
+          <div class="access-role">Owner</div>
+        </div>
+        <div class="access-row" data-person="link" data-display="Shared link">
+          <div class="access-avatar is-link"><i class="uil uil-link" style="font-size:14px;"></i></div>
+          <div class="access-info">
+            <div class="access-name">Shared link</div>
+            <div class="access-sub">Anyone with the link can view · created Apr 6, 2026</div>
+          </div>
+          <div class="access-controls">
+            <select class="to-dropdown" data-dropdown-class="dropdown-role-sm">
+              <option>Viewer</option>
+            </select>
+            <button class="access-revoke" onclick="window.startRowRevoke('link')">Revoke link</button>
+          </div>
+          <div class="access-confirm-state">
+            <span style="font-size:12px;font-weight:500;color:var(--clr-error-300);">Revoke this link?</span>
+            <button class="btn btn-ghost btn-sm" onclick="window.cancelRowRevoke('link')">Cancel</button>
+            <button class="btn btn-danger btn-sm" onclick="window.confirmRowRevoke('link')">Revoke</button>
+          </div>
+          <div class="access-revoked-state">
+            <span class="vis-pill vis-revoked"><i class="uil uil-link-broken"></i>Link revoked</span>
+            <button class="access-regrant" onclick="window.regrantAccess('link')">Create new link</button>
+          </div>
+        </div>
+        <div class="access-row" data-person="sarah" data-display="Sarah Jenkins">
+          <div class="access-avatar">SJ</div>
+          <div class="access-info">
+            <div class="access-name">Sarah Jenkins</div>
+            <div class="access-sub">sarah.j@incomelab.com</div>
+          </div>
+          <div class="access-controls">
+            <select class="to-dropdown" data-dropdown-class="dropdown-role-sm">
+              <option>Editor</option><option>Viewer</option>
+            </select>
+            <button class="access-revoke" onclick="window.startRowRevoke('sarah')">Revoke</button>
+          </div>
+          <div class="access-confirm-state">
+            <span style="font-size:12px;font-weight:500;color:var(--clr-error-300);">Revoke this access?</span>
+            <button class="btn btn-ghost btn-sm" onclick="window.cancelRowRevoke('sarah')">Cancel</button>
+            <button class="btn btn-danger btn-sm" onclick="window.confirmRowRevoke('sarah')">Revoke</button>
+          </div>
+          <div class="access-revoked-state">
+            <span class="vis-pill vis-revoked"><i class="uil uil-shield-slash"></i>Access revoked</span>
+            <button class="access-regrant" onclick="window.regrantAccess('sarah')">Re-grant access</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary"><i class="uil uil-link"></i>Copy link</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" data-modal-close>Close</button>
+      <button class="btn btn-primary" onclick="window.toast('Access updated','success');closeAllModals();">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Upload New File -->
+<div class="modal-overlay" data-modal="upload" aria-hidden="true">
+  <div class="modal" role="dialog">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">Upload new file</div>
+        <div class="modal-subtitle">Uploading to: <b id="uploadDest">Carter Household / Files</b></div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Close"><i class="uil uil-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="dropzone">
+        <div class="dropzone-icon"><i class="uil uil-cloud-upload"></i></div>
+        <div class="dropzone-title">Click to browse or drag and drop here</div>
+        <div class="dropzone-help">Supports PDF, DOCX, XLSX, CSV, images up to 50 MB</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      <button class="btn btn-primary" onclick="window.toast('Upload complete','success');closeAllModals();">Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create New Folder -->
+<div class="modal-overlay" data-modal="folder" aria-hidden="true">
+  <div class="modal" role="dialog" style="max-width:440px;">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">Create new folder</div>
+        <div class="modal-subtitle">Creating in: <b>Carter Household / Files</b></div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Close"><i class="uil uil-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label class="field-label">Folder name <span class="req">*</span></label>
+        <input type="text" class="field-input" placeholder="e.g. 2026 Client Reviews" autofocus />
+      </div>
+      <div class="field">
+        <label class="field-label">Visibility</label>
+        <select class="to-dropdown" data-dropdown-class="dropdown-field">
+          <option>Only me</option>
+          <option>Everyone in firm</option>
+        </select>
+        <div class="field-help">Visibility for the household; sharing with clients can be enabled per file later.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      <button class="btn btn-primary" onclick="window.toast('Folder created','success');closeAllModals();">Create folder</button>
+    </div>
+  </div>
+</div>
+
+<!-- Move To -->
+<div class="modal-overlay" data-modal="move" aria-hidden="true">
+  <div class="modal" role="dialog" style="max-width:480px;">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">Move to…</div>
+        <div class="modal-subtitle">Choose a destination folder.</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Close"><i class="uil uil-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="search" style="max-width:none;margin-bottom:12px;">
+        <i class="uil uil-search"></i>
+        <input type="text" placeholder="Search folders" />
+      </div>
+      <div class="picker-list">
+        <div class="picker-group-label">Carter Household</div>
+        <div class="picker-row"><i class="uil uil-folder"></i> Onboarding Templates</div>
+        <div class="picker-row is-selected"><i class="uil uil-folder"></i> Tax Planning Docs</div>
+        <div class="picker-row"><i class="uil uil-folder"></i> Estate Planning</div>
+        <div class="picker-row"><i class="uil uil-folder"></i> Investment Statements</div>
+        <div class="picker-group-label">Spangenberg Household</div>
+        <div class="picker-row"><i class="uil uil-folder"></i> Onboarding Templates</div>
+        <div class="picker-group-label">Smith Household</div>
+        <div class="picker-row"><i class="uil uil-folder"></i> Onboarding Templates</div>
+        <div class="picker-row"><i class="uil uil-folder"></i> Annual Review</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      <button class="btn btn-primary" onclick="window.toast('Moved to Tax Planning Docs','success');closeAllModals();">Move</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete confirm -->
+<div class="modal-overlay" data-modal="delete" aria-hidden="true">
+  <div class="modal" role="alertdialog" style="max-width:420px;">
+    <div class="modal-head">
+      <div class="panel-head-icon" style="background:var(--clr-error-100);color:var(--clr-error-300);"><i class="uil uil-trash-alt"></i></div>
+      <div class="modal-head-text">
+        <div class="modal-title">Move to Trash?</div>
+        <div class="modal-subtitle">This file will be moved to Trash. You can restore it for 30 days before it's permanently deleted.</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Close"><i class="uil uil-times"></i></button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      <button class="btn btn-danger" onclick="window.toast('Moved to Trash','success');closeAllModals();">Move to Trash</button>
+    </div>
+  </div>
+</div>
+
+<!-- Permanent delete (for Trash) -->
+<div class="modal-overlay" data-modal="purge" aria-hidden="true">
+  <div class="modal" role="alertdialog" style="max-width:420px;">
+    <div class="modal-head">
+      <div class="panel-head-icon" style="background:var(--clr-error-100);color:var(--clr-error-300);"><i class="uil uil-exclamation-triangle"></i></div>
+      <div class="modal-head-text">
+        <div class="modal-title">Permanently delete?</div>
+        <div class="modal-subtitle">This action cannot be undone. The file will be removed from Income Lab and cannot be recovered.</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Close"><i class="uil uil-times"></i></button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      <button class="btn btn-danger" onclick="window.toast('Permanently deleted','error');closeAllModals();">Delete forever</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Household Wizard — 3-step flow -->
+<div class="modal-overlay" data-modal="addHousehold" aria-hidden="true">
+  <div class="modal" role="dialog" style="max-width:720px;">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">Add household</div>
+        <div class="modal-subtitle" id="wizSubtitle">Step 1 of 3 — basic household info</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Close"><i class="uil uil-times"></i></button>
+    </div>
+
+    <div class="wizard-stepper" id="wizStepper">
+      <div class="step is-active" data-step="1"><div class="step-dot">1</div><div class="step-label">Household info</div></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2"><div class="step-dot">2</div><div class="step-label">Choose template</div></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3"><div class="step-dot">3</div><div class="step-label">Confirm</div></div>
+    </div>
+
+    <div class="modal-body">
+      <!-- Step 1 — Household info -->
+      <div class="wiz-step" data-step="1">
+        <div class="field">
+          <label class="field-label">Household name <span class="req">*</span></label>
+          <input type="text" class="field-input" placeholder="e.g. Carter Household" id="wizHouseName" value="Smith Household" />
+        </div>
+        <div class="field" style="display:flex;gap:12px;">
+          <div style="flex:1;">
+            <label class="field-label">Primary contact</label>
+            <input type="text" class="field-input" placeholder="Full name" value="Jordan Smith" />
+          </div>
+          <div style="flex:1;">
+            <label class="field-label">Email</label>
+            <input type="email" class="field-input" placeholder="email@example.com" value="jordan@smithfamily.com" />
+          </div>
+        </div>
+        <div class="field" style="display:flex;gap:12px;">
+          <div style="flex:1;">
+            <label class="field-label">Tax filing status</label>
+            <select class="to-dropdown" data-dropdown-class="dropdown-field">
+              <option>Married filing jointly</option>
+              <option>Single</option>
+              <option>Married filing separately</option>
+              <option>Head of household</option>
+            </select>
+          </div>
+          <div style="flex:1;">
+            <label class="field-label">State of residence</label>
+            <select class="to-dropdown" data-dropdown-class="dropdown-field">
+              <option>Colorado</option><option>California</option><option>Texas</option><option>Florida</option><option>New York</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 — Choose template -->
+      <div class="wiz-step" data-step="2" style="display:none;">
+        <p style="margin-bottom: 16px; font-size: 13px; color: var(--clr-text-secondary); line-height:1.5;">
+          Pick a template to seed the new household's Vault with a starter folder and document set. You can also start empty and add files later.
+        </p>
+        <div class="tpl-picker-grid">
+          <button class="tpl-option is-selected" data-tpl-id="tp1" data-tpl-name="Standard Onboarding" data-tpl-files="4" onclick="window.selectTpl(this);">
+            <div class="tpl-option-check"><i class="uil uil-check"></i></div>
+            <div class="tpl-option-icon"><i class="uil uil-folder-heart"></i></div>
+            <div class="tpl-option-name">Standard Onboarding</div>
+            <div class="tpl-option-meta">4 files · used by 14 households</div>
+          </button>
+          <button class="tpl-option" data-tpl-id="tp2" data-tpl-name="High-Net-Worth Onboarding" data-tpl-files="9" onclick="window.selectTpl(this);">
+            <div class="tpl-option-check"><i class="uil uil-check"></i></div>
+            <div class="tpl-option-icon"><i class="uil uil-folder-heart"></i></div>
+            <div class="tpl-option-name">High-Net-Worth Onboarding</div>
+            <div class="tpl-option-meta">9 files · used by 3 households</div>
+          </button>
+          <button class="tpl-option" data-tpl-id="tp3" data-tpl-name="Tax Document Checklist" data-tpl-files="6" onclick="window.selectTpl(this);">
+            <div class="tpl-option-check"><i class="uil uil-check"></i></div>
+            <div class="tpl-option-icon"><i class="uil uil-folder-heart"></i></div>
+            <div class="tpl-option-name">Tax Document Checklist</div>
+            <div class="tpl-option-meta">6 files · used by 11 households</div>
+          </button>
+          <button class="tpl-option" data-tpl-id="empty" data-tpl-name="No template" data-tpl-files="0" onclick="window.selectTpl(this);">
+            <div class="tpl-option-check"><i class="uil uil-check"></i></div>
+            <div class="tpl-option-icon" style="background:var(--clr-background-300);color:var(--clr-text-tertiary);"><i class="uil uil-folder"></i></div>
+            <div class="tpl-option-name">Start empty</div>
+            <div class="tpl-option-meta">No template — household starts with no files</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3 — Confirm -->
+      <div class="wiz-step" data-step="3" style="display:none;">
+        <div style="background:var(--clr-background-200);border:1px solid var(--clr-border-100);border-radius:8px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:600;color:var(--clr-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">SUMMARY</div>
+          <div style="font-size:13px;line-height:2;">
+            <div><b style="color:var(--clr-text-tertiary);font-weight:500;margin-right:12px;">Household:</b><span id="confirmHouseName">Smith Household</span></div>
+            <div><b style="color:var(--clr-text-tertiary);font-weight:500;margin-right:12px;">Primary contact:</b>Jordan Smith · jordan@smithfamily.com</div>
+            <div><b style="color:var(--clr-text-tertiary);font-weight:500;margin-right:12px;">Template:</b><span id="confirmTplName" style="color:var(--clr-main-accent-300);font-weight:600;">Standard Onboarding</span></div>
+            <div><b style="color:var(--clr-text-tertiary);font-weight:500;margin-right:12px;">Will seed:</b><span id="confirmTplFiles">4</span> files copied into the household's Vault</div>
+          </div>
+        </div>
+        <div class="notice" style="margin-bottom:0;">
+          <i class="uil uil-info-circle"></i>
+          <div>The seeded files become independent copies in the new household. Future edits to <span id="confirmTplName2">Standard Onboarding</span> won't affect this household.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="wizBack" onclick="window.wizStep(-1)"><i class="uil uil-angle-left"></i> Back</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      <button class="btn btn-primary" id="wizContinue" onclick="window.wizStep(1)">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================================================
+     POPOVER MENUS
+     =========================================================== -->
+<!-- + New menu (anchored to button) -->
+<div class="popover" id="newMenu">
+  <button class="pop-item" data-modal-open="upload"><i class="uil uil-file-upload-alt"></i> File upload</button>
+  <button class="pop-item" data-modal-open="upload"><i class="uil uil-folder-upload"></i> Folder upload</button>
+  <div class="pop-divider"></div>
+  <button class="pop-item" data-modal-open="folder"><i class="uil uil-folder-plus"></i> New folder</button>
+</div>
+
+<!-- Row kebab menu -->
+<div class="popover" id="rowMenu">
+  <button class="pop-item" id="rowMenuView"><i class="uil uil-eye"></i> View details</button>
+  <button class="pop-item"><i class="uil uil-edit-alt"></i> Rename</button>
+  <button class="pop-item"><i class="uil uil-download-alt"></i> Download</button>
+  <div class="pop-divider"></div>
+  <button class="pop-item" data-modal-open="share"><i class="uil uil-share-alt"></i> Share</button>
+  <button class="pop-item" data-modal-open="move"><i class="uil uil-folder-question"></i> Move to…</button>
+  <button class="pop-item"><i class="uil uil-copy"></i> Duplicate</button>
+  <button class="pop-item"><i class="uil uil-favorite"></i> Add to favorites</button>
+  <div class="pop-divider"></div>
+  <button class="pop-item is-danger" data-modal-open="delete"><i class="uil uil-trash-alt"></i> Delete</button>
+</div>
+
+<!-- ===========================================================
+     TOAST STACK
+     =========================================================== -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- ===========================================================
+     MOCK DATA + INTERACTIVITY
+     =========================================================== -->
+<script>
+  // -----------------------------------------------------------
+  // MOCK DATA
+  // -----------------------------------------------------------
+  const HOUSEHOLDS = [
+    "Carter Household", "Spangenberg Household", "Smith Household",
+    "Johnson Family Trust", "Anderson Household"
+  ];
+
+  const FILES_BY_HOUSEHOLD = {
+    "Carter Household": [
+      { id:"c1", name:"Onboarding Templates", type:"folder", visibility:"firm", updated:"Apr 5, 2026", owner:"System", ownerSystem:true, fav:false, count:4 },
+      { id:"c2", name:"Tax Planning Docs", type:"folder", visibility:"client", visClient:"Carter", updated:"Apr 1, 2026", owner:"Susan Taylor", fav:true, count:8 },
+      { id:"c3", name:"Estate Planning", type:"folder", visibility:"private", updated:"Mar 28, 2026", owner:"Erik Spangenberg", fav:false, count:6 },
+      { id:"c4", name:"Investment Statements", type:"folder", visibility:"firm", updated:"Apr 6, 2026", owner:"Mark Dawson", fav:false, count:14 },
+      { id:"c5", name:"2026 Annual Review.pdf", type:"PDF", visibility:"link", updated:"Apr 6, 2026", owner:"Elle Johnson", fav:true, size:"2.4 MB", house:"Carter Household" },
+      { id:"c6", name:"Risk Tolerance Form.pdf", type:"PDF", visibility:"client", visClient:"Carter", updated:"Apr 3, 2026", owner:"Bryan Townsend", fav:false, size:"840 KB", house:"Carter Household" },
+      { id:"c7", name:"Custodian Statement Q1.pdf", type:"PDF", visibility:"private", updated:"Apr 2, 2026", owner:"Erik Spangenberg", fav:false, size:"1.2 MB", house:"Carter Household" },
+      { id:"c8", name:"Meeting Notes 2026-03-22.docx", type:"DOCX", visibility:"firm", updated:"Mar 22, 2026", owner:"Susan Taylor", fav:false, size:"54 KB", house:"Carter Household" }
+    ],
+    "Spangenberg Household": [
+      { id:"s1", name:"Onboarding Templates", type:"folder", visibility:"firm", updated:"Mar 30, 2026", owner:"System", ownerSystem:true, fav:false, count:4 },
+      { id:"s2", name:"401k Rollover.pdf", type:"PDF", visibility:"client", visClient:"Erik", updated:"Apr 4, 2026", owner:"Mark Dawson", fav:true, size:"2.1 MB", house:"Spangenberg Household" },
+      { id:"s3", name:"Cash Flow Plan 2026.xlsx", type:"XLSX", visibility:"private", updated:"Apr 2, 2026", owner:"Erik Spangenberg", fav:false, size:"380 KB", house:"Spangenberg Household" }
+    ]
+  };
+
+  const TRASH_ITEMS = [
+    { id:"t1", name:"Old_Notes.txt", type:"file", visibility:"private", updated:"Apr 1, 2026", owner:"Alex Johnson", fav:false, size:"4 KB", house:"Carter Household", deletedAt:"Apr 1, 2026", restoreIn:"29 days" },
+    { id:"t2", name:"Draft v1.docx", type:"DOCX", visibility:"firm", updated:"Mar 25, 2026", owner:"Sarah Jenkins", fav:false, size:"42 KB", house:"Smith Household", deletedAt:"Mar 25, 2026", restoreIn:"22 days" },
+    { id:"t3", name:"Q3 Performance.pdf", type:"PDF", visibility:"revoked", updated:"Mar 20, 2026", owner:"Alex Johnson", fav:false, size:"1.8 MB", house:"Anderson Household", deletedAt:"Mar 20, 2026", restoreIn:"17 days" }
+  ];
+
+  const SHARED_VIEW = [
+    { id:"sv1", name:"Q4 Financial Reports", type:"folder", access:"Direct Access", sharedWith:"Sarah Jenkins", role:"Editor", date:"Oct 12, 2026", house:"Carter Household" },
+    { id:"sv2", name:"Tax Documents 2026.pdf", type:"PDF", access:"Link Access", sharedWith:"Anyone with the link", role:"Viewer", date:"Oct 15, 2026", size:"2.4 MB", house:"Carter Household" },
+    { id:"sv3", name:"Investment Portfolio.xlsx", type:"XLSX", access:"Direct Access", sharedWith:"Alex Johnson", role:"Viewer", date:"Nov 02, 2026", size:"1.1 MB", house:"Smith Household" },
+    { id:"sv4", name:"2026 Annual Review.pdf", type:"PDF", access:"Link Access", sharedWith:"Anyone with the link", role:"Viewer", date:"Apr 6, 2026", size:"2.4 MB", house:"Carter Household" },
+    { id:"sv5", name:"Risk Tolerance Form.pdf", type:"PDF", access:"Direct Access", sharedWith:"Carter (client)", role:"Viewer", date:"Apr 3, 2026", size:"840 KB", house:"Carter Household" }
+  ];
+
+  const TEMPLATES = [
+    { id:"tp1", name:"Standard Onboarding", desc:"Welcome email, discovery checklist, risk assessment guide, fee schedule.", files:4, used:14, updated:"Apr 5, 2026", fav:true, author:"System" },
+    { id:"tp2", name:"High-Net-Worth Onboarding", desc:"Adds estate planning intake, trust documentation packet, advanced tax forms.", files:9, used:3, updated:"Mar 28, 2026", fav:true, author:"Justin Smith" },
+    { id:"tp3", name:"Tax Document Checklist", desc:"Annual tax document request packet for ongoing households.", files:6, used:11, updated:"Mar 12, 2026", fav:false, author:"Susan Taylor" },
+    { id:"tp4", name:"Estate Planning Document List", desc:"Will, trust, beneficiary, healthcare directives — collected at planning.", files:5, used:7, updated:"Feb 22, 2026", fav:false, author:"Erik Spangenberg" },
+    { id:"tp5", name:"Annual Review Packet", desc:"Performance review, plan update, signed acknowledgements.", files:4, used:9, updated:"Feb 14, 2026", fav:false, author:"Mark Dawson" },
+    { id:"tp6", name:"Risk Tolerance Form", desc:"Single-document template — quick start for new prospects.", files:1, used:6, updated:"Jan 30, 2026", fav:false, author:"System" }
+  ];
+
+  const AUDIT_LOGS = [
+    { id:"a1", action:"Access Granted",      item:"Q4 Financial Reports",     itemType:"folder",   size:"—",        user:"Alex Johnson",     sys:false, ip:"192.168.1.42",  dt:"Oct 15, 2026 · 2:30 PM" },
+    { id:"a2", action:"Shared Link Created", item:"Tax Documents 2026.pdf",   itemType:"PDF",      size:"2.4 MB",   user:"System Default",   sys:true,  ip:"—",             dt:"Oct 15, 2026 · 1:15 PM" },
+    { id:"a3", action:"File Uploaded",       item:"Investment Portfolio.xlsx",itemType:"XLSX",     size:"1.1 MB",   user:"Alex Johnson",     sys:false, ip:"192.168.1.42",  dt:"Oct 14, 2026 · 4:45 PM" },
+    { id:"a4", action:"Folder Created",      item:"Estate Planning",          itemType:"folder",   size:"—",        user:"Sarah Jenkins",    sys:false, ip:"10.0.0.15",     dt:"Oct 12, 2026 · 9:00 AM" },
+    { id:"a5", action:"Template Applied",    item:"Standard Onboarding",      itemType:"template", size:"—",        user:"System Default",   sys:true,  ip:"—",             dt:"Oct 10, 2026 · 11:20 AM" },
+    { id:"a6", action:"Link Revoked",        item:"Q3 Performance.pdf",       itemType:"PDF",      size:"1.8 MB",   user:"Alex Johnson",     sys:false, ip:"192.168.1.42",  dt:"Oct 8, 2026 · 3:10 PM" },
+    { id:"a7", action:"File Renamed",        item:"Draft_v2_Final.docx",      itemType:"DOCX",     size:"42 KB",    user:"Sarah Jenkins",    sys:false, ip:"10.0.0.15",     dt:"Oct 5, 2026 · 10:45 AM" },
+    { id:"a8", action:"File Downloaded",     item:"Risk Tolerance Form.pdf",  itemType:"PDF",      size:"840 KB",   user:"Erik Spangenberg", sys:false, ip:"172.16.0.5",    dt:"Oct 3, 2026 · 2:00 PM" },
+    { id:"a9", action:"File Deleted",        item:"Old_Notes.txt",            itemType:"file",     size:"4 KB",     user:"Alex Johnson",     sys:false, ip:"192.168.1.42",  dt:"Oct 1, 2026 · 2:00 PM" },
+    { id:"a10",action:"Permission Changed",  item:"Tax Planning Docs",        itemType:"folder",   size:"—",        user:"Susan Taylor",     sys:false, ip:"192.168.1.88",  dt:"Sep 28, 2026 · 11:42 AM" }
+  ];
+
+  const AUDIT_ICONS = {
+    "Access Granted":     { i:"uil-user-plus",      bg:"var(--clr-success-100)", c:"var(--clr-success-300)" },
+    "Shared Link Created":{ i:"uil-link",           bg:"var(--clr-info-100)",    c:"var(--clr-info-300)" },
+    "File Uploaded":      { i:"uil-cloud-upload",   bg:"var(--clr-success-100)", c:"var(--clr-success-300)" },
+    "Folder Created":     { i:"uil-folder-plus",    bg:"var(--clr-main-accent-100)", c:"var(--clr-main-accent-300)" },
+    "Template Applied":   { i:"uil-copy",           bg:"var(--clr-vis-firm-bg)", c:"var(--clr-vis-firm-fg)" },
+    "Link Revoked":       { i:"uil-link-broken",    bg:"var(--clr-error-100)",   c:"var(--clr-error-300)" },
+    "File Renamed":       { i:"uil-edit-alt",       bg:"var(--clr-warning-100)", c:"var(--clr-warning-300)" },
+    "File Downloaded":    { i:"uil-download-alt",   bg:"var(--clr-background-300)", c:"var(--clr-text-secondary)" },
+    "File Deleted":       { i:"uil-trash-alt",      bg:"var(--clr-error-100)",   c:"var(--clr-error-300)" },
+    "Permission Changed": { i:"uil-shield",         bg:"var(--clr-vis-firm-bg)", c:"var(--clr-vis-firm-fg)" }
+  };
+
+  // Onboarding Templates folder content (used when drilled in)
+  const FOLDER_CONTENT = {
+    "Onboarding Templates": [
+      { id:"ot1", name:"Welcome Email Draft", type:"DOCX", visibility:"firm", updated:"Apr 6, 2026", owner:"System", ownerSystem:true, fav:false, size:"32 KB" },
+      { id:"ot2", name:"Client Discovery Checklist", type:"PDF", visibility:"firm", updated:"Apr 5, 2026", owner:"System", ownerSystem:true, fav:false, size:"180 KB" },
+      { id:"ot3", name:"Risk Assessment Guide", type:"PDF", visibility:"firm", updated:"Apr 2, 2026", owner:"System", ownerSystem:true, fav:false, size:"540 KB" },
+      { id:"ot4", name:"Fee Schedule 2026", type:"PDF", visibility:"firm", updated:"Mar 28, 2026", owner:"System", ownerSystem:true, fav:false, size:"96 KB" }
+    ]
+  };
+
+  // -----------------------------------------------------------
+  // STATE
+  // -----------------------------------------------------------
+  const STATE = {
+    app: "vault",            // vault | firmmgmt
+    house: "Carter Household",
+    folder: null,            // when drilled in
+    scope: "all",            // all | recent | shared | favorites | trash
+    tab: "files",
+    search: ""
+  };
+
+  const VIS_LABELS = {
+    private: { cls:"vis-private", icon:"uil-lock",       text:"Only Me" },
+    firm:    { cls:"vis-firm",    icon:"uil-building",   text:"Firm" },
+    link:    { cls:"vis-link",    icon:"uil-link",       text:"Shared via link" },
+    client:  { cls:"vis-client",  icon:"uil-user-check", text:"Shared with Client" },
+    revoked: { cls:"vis-revoked", icon:"uil-link-broken",text:"Revoked" }
+  };
+
+  const TYPE_ICONS = {
+    folder: { icon:"uil-folder",         cls:"f-folder" },
+    PDF:    { icon:"uil-file-alt",       cls:"f-file" },
+    DOCX:   { icon:"uil-file-edit-alt",  cls:"f-file" },
+    XLSX:   { icon:"uil-file-graph",     cls:"f-file" },
+    file:   { icon:"uil-file",           cls:"f-file" }
+  };
+
+  function ownerInitials(name) {
+    return name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase();
+  }
+
+  function visPill(item) {
+    const v = item.visibility || "private";
+    const label = VIS_LABELS[v] || VIS_LABELS.private;
+    let text = label.text;
+    if (v === "client" && item.visClient) text = `Shared with ${item.visClient}`;
+    return `<span class="vis-pill ${label.cls}"><i class="uil ${label.icon}"></i>${text}</span>`;
+  }
+
+  function ownerCell(item) {
+    return item.ownerSystem
+      ? `<div class="owner-cell"><div class="owner-avatar owner-system"><i class="uil uil-cog" style="font-size:11px;color:white;"></i></div>${item.owner}</div>`
+      : `<div class="owner-cell"><div class="owner-avatar">${ownerInitials(item.owner)}</div>${item.owner}</div>`;
+  }
+
+  function renderFile(item, opts = {}) {
+    const t = TYPE_ICONS[item.type] || TYPE_ICONS.file;
+    const isFolder = item.type === "folder";
+    const sizeText = isFolder ? '—' : (item.size || '—');
+    const favMark = item.fav
+      ? `<svg class="fav-star" viewBox="0 0 24 24" aria-label="Favorite" role="img"><title>Favorite</title><path d="M12 2.5 L14.6 8.9 L21.5 9.6 L16.3 14.3 L17.9 21.1 L12 17.5 L6.1 21.1 L7.7 14.3 L2.5 9.6 L9.4 8.9 Z"/></svg>`
+      : '';
+    return `
+      <tr data-id="${item.id}" data-type="${item.type}" data-name="${item.name}">
+        <td class="col-name">
+          <div class="name-cell">
+            <i class="uil ${t.icon} f-icon ${t.cls}"></i>
+            <span class="name-text">${item.name}</span>
+            ${favMark}
+          </div>
+        </td>
+        <td class="tabular" style="color:var(--clr-text-secondary);">${sizeText}</td>
+        <td>${ownerCell(item)}</td>
+        <td style="color:var(--clr-text-secondary);">${item.updated}</td>
+        <td class="col-actions">
+          <button class="row-kebab" aria-label="More actions" onclick="event.stopPropagation();window.openRowMenu(event,'${item.id}','${escapeAttr(item.name)}','${item.type}');"><i class="uil uil-ellipsis-v"></i></button>
+        </td>
+      </tr>
+    `;
+  }
+
+  function escapeAttr(s) { return String(s).replace(/'/g, "&#39;").replace(/"/g, "&quot;"); }
+
+  // -----------------------------------------------------------
+  // RENDER FILES PAGE (table changes per scope/folder)
+  // -----------------------------------------------------------
+  function getCurrentItems() {
+    const isAllHouses = STATE.house === "— All Households —";
+    const houseFiles = isAllHouses
+      ? Object.values(FILES_BY_HOUSEHOLD).flat()
+      : (FILES_BY_HOUSEHOLD[STATE.house] || []);
+    if (STATE.folder) {
+      return FOLDER_CONTENT[STATE.folder] || [];
+    }
+    if (STATE.scope === "all") return houseFiles;
+    if (STATE.scope === "favorites") {
+      return Object.values(FILES_BY_HOUSEHOLD).flat().filter(i => i.fav);
+    }
+    if (STATE.scope === "shared") {
+      return Object.values(FILES_BY_HOUSEHOLD).flat().filter(i => i.visibility === 'link' || i.visibility === 'client');
+    }
+    if (STATE.scope === "recent") {
+      return Object.values(FILES_BY_HOUSEHOLD).flat().slice(0, 6);
+    }
+    if (STATE.scope === "trash") return TRASH_ITEMS;
+    return houseFiles;
+  }
+
+  function renderSkeletonRows(n = 6) {
+    const body = document.getElementById('filesBody');
+    body.innerHTML = Array.from({length:n}).map(() => `
+      <tr>
+        <td class="col-name"><div class="name-cell"><div class="sk" style="width:18px;height:18px;border-radius:4px;"></div><div class="sk sk-line sk-name"></div></div></td>
+        <td><div class="sk sk-line" style="width:60px;"></div></td>
+        <td><div class="sk sk-line sk-own"></div></td>
+        <td><div class="sk sk-line sk-dt"></div></td>
+        <td class="col-actions"><div class="sk" style="width:24px;height:24px;border-radius:4px;margin-left:auto;"></div></td>
+      </tr>
+    `).join('');
+  }
+
+  function renderFilesTable() {
+    const items = getCurrentItems().filter(i =>
+      !STATE.search || i.name.toLowerCase().includes(STATE.search.toLowerCase())
+    );
+    const body = document.getElementById('filesBody');
+
+    if (items.length === 0) {
+      body.innerHTML = `<tr><td colspan="5" style="padding:0;">${emptyStateForScope()}</td></tr>`;
+      return;
+    }
+    const showHouse = (STATE.scope === "shared" || STATE.scope === "favorites" || STATE.scope === "recent" || STATE.scope === "trash");
+    body.innerHTML = items.map(i => renderFile(i, { showHouse })).join('');
+  }
+
+  function emptyStateForScope() {
+    if (STATE.search) {
+      return `<div class="empty">
+        <div class="empty-icon"><i class="uil uil-search"></i></div>
+        <div class="empty-title">No results found</div>
+        <div class="empty-desc">No files or folders matched "${STATE.search}" in this location.</div>
+        <button class="btn btn-ghost" onclick="window.clearSearch()">Clear search</button>
+      </div>`;
+    }
+    const map = {
+      all: { icon:"uil-folder-open", title:"This folder is empty", desc:"Drop files here, or use the New button to add files, folders, or upload a folder.", cta:"+ New" },
+      recent: { icon:"uil-history", title:"No recent activity yet", desc:"Files you upload, view, share, or edit will appear here as you work." },
+      shared: { icon:"uil-share-alt", title:"Nothing shared yet", desc:"Files and folders you share — by link or directly with people — will appear here." },
+      favorites: { icon:"uil-favorite", title:"No favorites yet", desc:"Star files and folders to find them quickly here. Useful for templates and frequently-used documents." },
+      trash: { icon:"uil-trash-alt", title:"Trash is empty", desc:"Items you delete are kept here for 30 days before being permanently removed." }
+    };
+    const m = map[STATE.scope] || map.all;
+    return `<div class="empty">
+      <div class="empty-icon"><i class="uil ${m.icon}"></i></div>
+      <div class="empty-title">${m.title}</div>
+      <div class="empty-desc">${m.desc}</div>
+      ${STATE.scope === 'all' ? `<button class="btn btn-primary empty-cta" onclick="window.openModal('upload')"><i class="uil uil-plus"></i> New file</button>` : ''}
+    </div>`;
+  }
+
+  // Map of template-seeded folders → template info (used for kit-share banner)
+  const SEEDED_FOLDERS = {
+    'Onboarding Templates': { tpl: 'Standard Onboarding', count: 4 }
+  };
+
+  function renderCrumb() {
+    const path = document.getElementById('crumbPath');
+    const scopeLabels = { all:"Files", recent:"Recent", shared:"Shared", favorites:"Favorites", trash:"Trash" };
+    let html = '';
+    if (STATE.folder) {
+      html += `<a href="#" class="crumb-pill" onclick="window.exitFolder();return false;"><i class="uil uil-folder"></i> ${scopeLabels[STATE.scope] || 'Files'}</a>`;
+      html += `<span class="crumb-sep">›</span>`;
+      html += `<a href="#" class="crumb-pill is-current"><i class="uil uil-folder"></i> ${STATE.folder}</a>`;
+    } else {
+      html += `<a href="#" class="crumb-pill is-current"><i class="uil uil-folder"></i> ${scopeLabels[STATE.scope] || 'Files'}</a>`;
+    }
+    path.innerHTML = html;
+    const ph = STATE.folder ? `Search in ${STATE.folder}` : `Search files and folders`;
+    document.getElementById('searchInput').placeholder = ph;
+
+    // Update date column label per scope
+    const dateLbl = document.getElementById('dateColLabel');
+    if (dateLbl) {
+      const labels = { all:"Modified On", recent:"Modified On", shared:"Shared On", favorites:"Favorited On", trash:"Deleted On" };
+      dateLbl.textContent = labels[STATE.scope] || 'Modified On';
+    }
+
+    // Show/hide kit-share banner
+    const banner = document.getElementById('kitBanner');
+    if (banner) {
+      const seeded = STATE.folder && SEEDED_FOLDERS[STATE.folder];
+      if (seeded) {
+        banner.style.display = 'flex';
+        document.getElementById('kitBannerTpl').textContent = seeded.tpl;
+        document.getElementById('kitBannerCount').textContent = seeded.count;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+  }
+
+  // ----- Bulk actions menu (Share modal) -----
+  window.toggleBulkMenu = function() {
+    const m = document.getElementById('bulkMenu');
+    document.getElementById('ownerMenu')?.classList.remove('is-open');
+    m.classList.toggle('is-open');
+  };
+  // Close bulk menu on outside click
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.bulk-wrap')) document.getElementById('bulkMenu')?.classList.remove('is-open');
+  });
+
+  // ===== Inline bulk confirmation (replaces modal-over-modal) =====
+  const BULK_COPY = {
+    readonly: {
+      title: 'Make this file read-only?',
+      body: 'Downgrade <b>1 Editor</b> (Sarah Jenkins) to Viewer. Link sharing stays at Viewer. Owner unaffected.',
+      cta: 'Make read-only',
+      icon: 'uil-eye',
+      kind: 'warning',
+      btnKind: 'btn-primary'
+    },
+    external: {
+      title: 'Revoke external access?',
+      body: 'Revoke <b>1 link</b> (Anyone with the link). Firm members (Erik Spangenberg, Sarah Jenkins) keep their access.',
+      cta: 'Revoke external',
+      icon: 'uil-shield-slash',
+      kind: 'danger',
+      btnKind: 'btn-danger'
+    },
+    all: {
+      title: 'Revoke ALL access?',
+      body: 'Revoke <b>1 link</b> and <b>1 person</b> (Sarah Jenkins). Only the Owner will retain access. Use for breaches or sensitive lockdowns.',
+      cta: 'Revoke all',
+      icon: 'uil-exclamation-triangle',
+      kind: 'danger',
+      btnKind: 'btn-danger'
+    }
+  };
+  let _bulkType = null;
+  window.startBulkConfirm = function(type) {
+    _bulkType = type;
+    const c = BULK_COPY[type];
+    document.getElementById('bulkMenu')?.classList.remove('is-open');
+    const strip = document.getElementById('bulkConfirm');
+    strip.classList.toggle('is-warning', c.kind === 'warning');
+    document.getElementById('bcIcon').querySelector('i').className = 'uil ' + c.icon;
+    document.getElementById('bcTitle').textContent = c.title;
+    document.getElementById('bcBody').innerHTML = c.body;
+    const btn = document.getElementById('bcConfirmBtn');
+    btn.textContent = c.cta;
+    btn.className = `btn ${c.btnKind} btn-sm`;
+    strip.style.display = 'flex';
+  };
+  window.cancelBulkInline = function() {
+    document.getElementById('bulkConfirm').style.display = 'none';
+    _bulkType = null;
+  };
+  window.confirmBulkInline = function() {
+    const t = _bulkType;
+    document.getElementById('bulkConfirm').style.display = 'none';
+    if (t === 'readonly') {
+      const sarahRow = document.querySelector('.access-row[data-person="sarah"]');
+      const sarahSelect = sarahRow?.querySelector('select');
+      if (sarahSelect) {
+        sarahSelect.value = 'Viewer';
+        sarahSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      window.toast('All editors downgraded to Viewer. Recorded in Audit Logs.', 'success');
+    } else if (t === 'external') {
+      document.querySelector('.access-row[data-person="link"]')?.classList.add('is-revoked');
+      window.toast('External access revoked. Link no longer usable. Recorded in Audit Logs.', 'success');
+    } else if (t === 'all') {
+      document.querySelectorAll('.access-row[data-person="link"], .access-row[data-person="sarah"]').forEach(r => r.classList.add('is-revoked'));
+      window.toast('All access revoked. Only the Owner retains access. Recorded in Audit Logs.', 'success');
+    }
+    _bulkType = null;
+  };
+
+  // ===== Inline per-row revoke (replaces modal-over-modal) =====
+  window.startRowRevoke = function(personKey) {
+    const row = document.querySelector(`.access-row[data-person="${personKey}"]`);
+    if (row) row.classList.add('is-confirming');
+  };
+  window.cancelRowRevoke = function(personKey) {
+    const row = document.querySelector(`.access-row[data-person="${personKey}"]`);
+    if (row) row.classList.remove('is-confirming');
+  };
+  window.confirmRowRevoke = function(personKey) {
+    const row = document.querySelector(`.access-row[data-person="${personKey}"]`);
+    if (row) {
+      row.classList.remove('is-confirming');
+      row.classList.add('is-revoked');
+    }
+    const msg = personKey === 'link' ? 'Link revoked. Recorded in Audit Logs.' : 'Access revoked. Recorded in Audit Logs.';
+    window.toast(msg, 'success');
+  };
+  window.regrantAccess = function(personKey) {
+    const row = document.querySelector(`.access-row[data-person="${personKey}"]`);
+    if (row) row.classList.remove('is-revoked');
+    const msg = personKey === 'link' ? 'New link created and shareable.' : 'Access re-granted.';
+    window.toast(msg, 'info');
+  };
+
+  // Open Share Access modal with folder-kit context
+  window.openKitShare = function() {
+    // Update share modal target card to folder-aware display
+    document.getElementById('shareTargetName').textContent = 'Onboarding Templates';
+    const targetMeta = document.querySelector('.modal-overlay[data-modal="share"] .share-target-meta');
+    if (targetMeta) targetMeta.textContent = 'Folder · 4 files · ' + STATE.house;
+    const targetIcon = document.querySelector('.modal-overlay[data-modal="share"] .share-target-icon i');
+    if (targetIcon) targetIcon.className = 'uil uil-folder';
+    const targetIconBg = document.querySelector('.modal-overlay[data-modal="share"] .share-target-icon');
+    if (targetIconBg) {
+      targetIconBg.style.background = 'var(--clr-main-accent-100)';
+      targetIconBg.style.color = 'var(--clr-main-accent-300)';
+    }
+    window.openModal('share');
+  };
+
+  // -----------------------------------------------------------
+  // RENDER TEMPLATES
+  // -----------------------------------------------------------
+  function renderTemplatesGrid() {
+    const grid = document.getElementById('templatesGrid');
+    if (!grid) return;
+    grid.innerHTML = TEMPLATES.map(t => `
+      <article class="template-card" data-id="${t.id}" onclick="window.openTemplateDetail('${t.id}')">
+        <div class="template-head">
+          <div class="template-icon"><i class="uil uil-folder-heart"></i></div>
+          <button class="template-star ${t.fav?'is-fav':''}" aria-label="Favorite" onclick="event.stopPropagation();this.classList.toggle('is-fav');"><i class="uil uil-favorite"></i></button>
+        </div>
+        <div class="template-name">${t.name}</div>
+        <div class="template-desc">${t.desc}</div>
+        <div class="template-meta">
+          <span class="template-meta-stat"><i class="uil uil-file"></i> <b>${t.files}</b> files</span>
+          <span class="template-meta-stat"><i class="uil uil-users-alt"></i> Used by <b>${t.used}</b></span>
+          <span class="template-meta-stat"><i class="uil uil-clock"></i> ${t.updated}</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // Templates list view (table)
+  function renderTemplatesList() {
+    const body = document.getElementById('templatesListBody');
+    if (!body) return;
+    const favStarSvg = `<svg class="fav-star" viewBox="0 0 24 24" aria-label="Favorite"><title>Favorite</title><path d="M12 2.5 L14.6 8.9 L21.5 9.6 L16.3 14.3 L17.9 21.1 L12 17.5 L6.1 21.1 L7.7 14.3 L2.5 9.6 L9.4 8.9 Z"/></svg>`;
+    body.innerHTML = TEMPLATES.map(t => `
+      <tr data-id="${t.id}" onclick="window.openTemplateDetail('${t.id}')">
+        <td class="col-name">
+          <div class="name-cell">
+            <i class="uil uil-folder-heart f-icon" style="color:var(--clr-main-accent-300);"></i>
+            <span class="name-text">${t.name}</span>
+            ${t.fav ? favStarSvg : ''}
+          </div>
+        </td>
+        <td><span class="tabular">${t.files}</span></td>
+        <td><span class="tabular">${t.used}</span> households</td>
+        <td style="color:var(--clr-text-secondary);">${t.updated}</td>
+        <td>
+          <div class="owner-cell">
+            <div class="owner-avatar${t.author==='System'?' owner-system':''}">${t.author==='System' ? '<i class="uil uil-cog" style="font-size:11px;color:white;"></i>' : t.author.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase()}</div>
+            ${t.author}
+          </div>
+        </td>
+        <td class="col-actions">
+          <button class="row-kebab" aria-label="More actions" onclick="event.stopPropagation();"><i class="uil uil-ellipsis-v"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.setTplView = function(view) {
+    STATE.tplView = view;
+    const grid = document.getElementById('templatesGrid');
+    const list = document.getElementById('templatesList');
+    if (grid) grid.style.display = view === 'grid' ? '' : 'none';
+    if (list) list.style.display = view === 'list' ? '' : 'none';
+    document.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.toggle('is-active', b.dataset.view === view));
+    if (view === 'list') renderTemplatesList();
+    // Persist
+    try { localStorage.setItem('vault.tplView', view); } catch (e) {}
+  };
+
+  // -----------------------------------------------------------
+  // TEMPLATE DETAIL — drill-in
+  // -----------------------------------------------------------
+  // Mock template contents (files in each template)
+  const TEMPLATE_CONTENTS = {
+    tp1: { // Standard Onboarding
+      files: [
+        { name:'Welcome Email Draft', type:'DOCX', updated:'Apr 6, 2026', editor:'Justin Smith' },
+        { name:'Client Discovery Checklist', type:'PDF', updated:'Apr 5, 2026', editor:'Justin Smith' },
+        { name:'Risk Assessment Guide', type:'PDF', updated:'Apr 2, 2026', editor:'Susan Taylor' },
+        { name:'Fee Schedule 2026', type:'PDF', updated:'Mar 28, 2026', editor:'Justin Smith' }
+      ],
+      usage: [
+        { name:'Carter Household', date:'Mar 12, 2026', by:'Susan Taylor' },
+        { name:'Smith Household', date:'Mar 8, 2026', by:'Erik Spangenberg' },
+        { name:'Spangenberg Household', date:'Feb 22, 2026', by:'Erik Spangenberg' },
+        { name:'Anderson Household', date:'Feb 14, 2026', by:'Mark Dawson' },
+        { name:'Johnson Family Trust', date:'Feb 5, 2026', by:'Bryan Townsend' }
+      ]
+    },
+    tp2: { // High-Net-Worth Onboarding
+      files: [
+        { name:'Welcome Email Draft', type:'DOCX', updated:'Mar 28, 2026', editor:'Justin Smith' },
+        { name:'Discovery Checklist (HNW)', type:'PDF', updated:'Mar 28, 2026', editor:'Justin Smith' },
+        { name:'Estate Planning Intake', type:'PDF', updated:'Mar 22, 2026', editor:'Justin Smith' },
+        { name:'Trust Documentation Packet', type:'PDF', updated:'Mar 22, 2026', editor:'Justin Smith' },
+        { name:'Advanced Tax Forms Cover', type:'DOCX', updated:'Mar 18, 2026', editor:'Susan Taylor' },
+        { name:'Risk Assessment Guide', type:'PDF', updated:'Apr 2, 2026', editor:'Susan Taylor' },
+        { name:'Fee Schedule (HNW) 2026', type:'PDF', updated:'Mar 28, 2026', editor:'Justin Smith' },
+        { name:'Concierge Services Overview', type:'PDF', updated:'Mar 12, 2026', editor:'Justin Smith' },
+        { name:'Family Office Coordination', type:'DOCX', updated:'Feb 28, 2026', editor:'Justin Smith' }
+      ],
+      usage: [
+        { name:'Whitfield Family Office', date:'Mar 28, 2026', by:'Justin Smith' },
+        { name:'Anderson Household', date:'Feb 14, 2026', by:'Mark Dawson' },
+        { name:'Mehta-Patel Family', date:'Jan 22, 2026', by:'Justin Smith' }
+      ]
+    }
+  };
+
+  window.openTemplateDetail = function(id) {
+    const tpl = TEMPLATES.find(t => t.id === id);
+    if (!tpl) return;
+    const contents = TEMPLATE_CONTENTS[id] || { files: [], usage: [] };
+
+    // Populate detail page header
+    document.getElementById('tplDetailName').textContent = tpl.name;
+    document.getElementById('tplDetailDesc').textContent = tpl.desc;
+    document.getElementById('tplDetailFiles').textContent = tpl.files;
+    document.getElementById('tplDetailUsed').textContent = tpl.used;
+    document.getElementById('tplDetailUpdated').textContent = tpl.updated;
+
+    // Files in template
+    const filesBody = document.getElementById('tplDetailFilesBody');
+    filesBody.innerHTML = contents.files.map(f => `
+      <tr>
+        <td class="col-name">
+          <div class="name-cell">
+            <i class="uil uil-file-alt f-icon f-file"></i>
+            <span class="name-text">${f.name}</span>
+          </div>
+        </td>
+        <td><span class="tag">${f.type}</span></td>
+        <td style="color:var(--clr-text-secondary);">${f.updated}</td>
+        <td>
+          <div class="owner-cell">
+            <div class="owner-avatar">${f.editor.split(' ').map(p=>p[0]).join('')}</div>
+            ${f.editor}
+          </div>
+        </td>
+        <td class="col-actions">
+          <button class="row-kebab" onclick="event.stopPropagation();"><i class="uil uil-ellipsis-v"></i></button>
+        </td>
+      </tr>
+    `).join('');
+
+    // Used in households
+    const usageBody = document.getElementById('tplDetailUsage');
+    usageBody.innerHTML = contents.usage.map(u => `
+      <tr>
+        <td class="col-name">
+          <div class="name-cell">
+            <i class="uil uil-home f-icon" style="color:var(--clr-text-tertiary);"></i>
+            <span class="name-text">${u.name}</span>
+          </div>
+        </td>
+        <td style="color:var(--clr-text-secondary);">${u.date}</td>
+        <td>
+          <div class="owner-cell">
+            <div class="owner-avatar">${u.by.split(' ').map(p=>p[0]).join('')}</div>
+            ${u.by}
+          </div>
+        </td>
+        <td class="col-actions">
+          <a href="#" style="color:var(--clr-main-accent-300);font-size:13px;font-weight:600;text-decoration:none;">Open →</a>
+        </td>
+      </tr>
+    `).join('');
+
+    // Switch to detail page
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('is-active'));
+    document.querySelector('.page[data-page="templateDetail"]').classList.add('is-active');
+    document.getElementById('mainScroll').scrollTop = 0;
+    // Stash the previous tab so we can restore on exit
+    STATE._prevTab = 'templates';
+    STATE.tab = 'templateDetail';
+  };
+
+  window.exitTemplateDetail = function() {
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('is-active', p.dataset.page === 'templates'));
+    STATE.tab = 'templates';
+    document.getElementById('mainScroll').scrollTop = 0;
+  };
+
+  // -----------------------------------------------------------
+  // RENDER AUDIT LOGS
+  // -----------------------------------------------------------
+  function renderAuditTable() {
+    const body = document.getElementById('auditBody');
+    if (!body) return;
+    body.innerHTML = AUDIT_LOGS.map(log => {
+      const ic = AUDIT_ICONS[log.action] || { i:"uil-info-circle", bg:"var(--clr-background-300)", c:"var(--clr-text-secondary)" };
+      const itemIcon = log.itemType === 'folder' ? 'uil-folder' : (log.itemType === 'template' ? 'uil-folder-heart' : 'uil-file-alt');
+      const itemColor = log.itemType === 'folder' ? 'var(--clr-main-accent-300)' : 'var(--clr-text-tertiary)';
+      const userCell = log.sys
+        ? `<div class="owner-cell"><div class="owner-avatar owner-system"><i class="uil uil-cog" style="font-size:11px;color:white;"></i></div>${log.user}</div>`
+        : `<div class="owner-cell"><div class="owner-avatar">${ownerInitials(log.user)}</div>${log.user}</div>`;
+      return `<tr>
+        <td><div class="audit-action"><div class="audit-icon" style="background:${ic.bg};color:${ic.c};"><i class="uil ${ic.i}"></i></div>${log.action}</div></td>
+        <td><div class="name-cell"><i class="uil ${itemIcon} f-icon" style="color:${itemColor};"></i><span class="name-text">${log.item}</span></div></td>
+        <td class="tabular" style="color:var(--clr-text-secondary);">${log.size}</td>
+        <td>${userCell}</td>
+        <td class="tabular" style="color:var(--clr-text-secondary);">${log.ip}</td>
+        <td class="tabular" style="color:var(--clr-text-secondary);">${log.dt}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // -----------------------------------------------------------
+  // SIDE PANEL
+  // -----------------------------------------------------------
+  function openSidePanel(item) {
+    document.getElementById('panelOverlay').classList.add('is-open');
+    document.getElementById('sidePanel').classList.add('is-open');
+    if (item) {
+      const t = TYPE_ICONS[item.type] || TYPE_ICONS.file;
+      document.getElementById('panelIcon').className = `uil ${t.icon}`;
+      document.getElementById('panelName').textContent = item.name;
+      document.getElementById('panelSub').textContent = `${item.type === 'folder' ? 'Folder' : item.type} · ${item.size || (item.count ? item.count + ' items' : '—')} · ${item.house || STATE.house}`;
+      document.getElementById('panelMetaType').textContent = item.type === 'folder' ? 'Folder' : item.type;
+      document.getElementById('panelMetaSize').textContent = item.size || (item.count ? `${item.count} items` : '—');
+      document.getElementById('panelMetaHouse').textContent = item.house || STATE.house;
+      document.getElementById('panelMetaOwner').textContent = item.owner || '—';
+      document.getElementById('panelMetaUpdated').textContent = item.updated || '—';
+      document.getElementById('shareTargetName').textContent = item.name;
+    }
+  }
+  function closeSidePanel() {
+    document.getElementById('panelOverlay').classList.remove('is-open');
+    document.getElementById('sidePanel').classList.remove('is-open');
+  }
+
+  // -----------------------------------------------------------
+  // MODALS
+  // -----------------------------------------------------------
+  window.openModal = function(name) {
+    const m = document.querySelector(`.modal-overlay[data-modal="${name}"]`);
+    if (m) m.classList.add('is-open');
+  };
+  window.closeAllModals = function() {
+    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('is-open'));
+  };
+
+  // ----- Add Household wizard state -----
+  const WIZ = { step: 1, tpl: { id:'tp1', name:'Standard Onboarding', files:4 }, houseName: 'Smith Household' };
+  function renderWizStep() {
+    document.querySelectorAll('.wiz-step').forEach(s => {
+      s.style.display = parseInt(s.dataset.step) === WIZ.step ? '' : 'none';
+    });
+    // Stepper visual state
+    document.querySelectorAll('#wizStepper .step').forEach(s => {
+      const n = parseInt(s.dataset.step);
+      s.classList.toggle('is-active', n === WIZ.step);
+      s.classList.toggle('is-done', n < WIZ.step);
+    });
+    // Subtitle
+    const subs = { 1: 'Step 1 of 3 — basic household info', 2: 'Step 2 of 3 — choose a starting template', 3: 'Step 3 of 3 — confirm and create' };
+    document.getElementById('wizSubtitle').textContent = subs[WIZ.step];
+    // Buttons
+    const back = document.getElementById('wizBack');
+    const cont = document.getElementById('wizContinue');
+    back.style.visibility = WIZ.step === 1 ? 'hidden' : '';
+    cont.innerHTML = WIZ.step === 3 ? '<i class="uil uil-check"></i> Create household' : 'Continue <i class="uil uil-angle-right"></i>';
+    // Sync confirm step
+    if (WIZ.step === 3) {
+      WIZ.houseName = (document.getElementById('wizHouseName')?.value || 'Smith Household').trim() || 'Smith Household';
+      document.getElementById('confirmHouseName').textContent = WIZ.houseName;
+      document.getElementById('confirmTplName').textContent = WIZ.tpl.name;
+      document.getElementById('confirmTplName2').textContent = WIZ.tpl.name;
+      document.getElementById('confirmTplFiles').textContent = WIZ.tpl.files;
+    }
+  }
+  window.wizStep = function(delta) {
+    if (WIZ.step === 3 && delta === 1) {
+      // Final create action
+      window.toast(`${WIZ.houseName} created with ${WIZ.tpl.files} files from ${WIZ.tpl.name}`, 'success');
+      closeAllModals();
+      WIZ.step = 1;
+      renderWizStep();
+      return;
+    }
+    WIZ.step = Math.max(1, Math.min(3, WIZ.step + delta));
+    renderWizStep();
+  };
+  window.selectTpl = function(el) {
+    document.querySelectorAll('.tpl-option').forEach(o => o.classList.remove('is-selected'));
+    el.classList.add('is-selected');
+    WIZ.tpl = {
+      id: el.dataset.tplId,
+      name: el.dataset.tplName,
+      files: parseInt(el.dataset.tplFiles || '0')
+    };
+  };
+  // Reset wizard when modal opens
+  const _origOpen = window.openModal;
+  window.openModal = function(name) {
+    _origOpen(name);
+    if (name === 'addHousehold') {
+      WIZ.step = 1;
+      renderWizStep();
+    }
+  };
+  document.querySelectorAll('[data-modal-open]').forEach(b => {
+    b.addEventListener('click', e => { e.stopPropagation(); window.openModal(b.dataset.modalOpen); closePopovers(); });
+  });
+  document.querySelectorAll('[data-modal-close]').forEach(b => {
+    b.addEventListener('click', () => window.closeAllModals());
+  });
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', e => { if (e.target === o) window.closeAllModals(); });
+  });
+
+  // -----------------------------------------------------------
+  // POPOVER MENUS
+  // -----------------------------------------------------------
+  function closePopovers() {
+    document.querySelectorAll('.popover').forEach(p => p.classList.remove('is-open'));
+  }
+  function positionPopover(pop, anchorRect, align = 'right') {
+    const padding = 6;
+    let top = anchorRect.bottom + 6;
+    let left = align === 'right' ? anchorRect.right - pop.offsetWidth : anchorRect.left;
+    // Keep in viewport
+    if (left < padding) left = padding;
+    if (top + pop.offsetHeight > window.innerHeight - padding) {
+      top = anchorRect.top - pop.offsetHeight - 6;
+    }
+    pop.style.top = top + 'px';
+    pop.style.left = left + 'px';
+  }
+
+  document.getElementById('newBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    const pop = document.getElementById('newMenu');
+    const wasOpen = pop.classList.contains('is-open');
+    closePopovers();
+    if (!wasOpen) {
+      pop.classList.add('is-open');
+      positionPopover(pop, e.currentTarget.getBoundingClientRect(), 'right');
+    }
+  });
+
+  window.openRowMenu = function(e, id, name, type) {
+    const pop = document.getElementById('rowMenu');
+    const wasOpen = pop.classList.contains('is-open') && pop.dataset.forId === id;
+    closePopovers();
+    if (!wasOpen) {
+      pop.classList.add('is-open');
+      pop.dataset.forId = id;
+      pop.dataset.forName = name;
+      pop.dataset.forType = type;
+      positionPopover(pop, e.currentTarget.getBoundingClientRect(), 'right');
+    }
+  };
+
+  // Wire row-menu "View details" to open side panel
+  document.getElementById('rowMenuView').addEventListener('click', () => {
+    const pop = document.getElementById('rowMenu');
+    const id = pop.dataset.forId;
+    const item = findItemById(id);
+    if (item) openSidePanel(item);
+    closePopovers();
+  });
+
+  function findItemById(id) {
+    return Object.values(FILES_BY_HOUSEHOLD).flat().find(i => i.id === id)
+        || (FOLDER_CONTENT["Onboarding Templates"] || []).find(i => i.id === id)
+        || TRASH_ITEMS.find(i => i.id === id);
+  }
+
+  // Close popovers on outside click
+  document.addEventListener('click', () => closePopovers());
+
+  // -----------------------------------------------------------
+  // TOAST
+  // -----------------------------------------------------------
+  window.toast = function(msg, kind = 'info') {
+    const stack = document.getElementById('toastStack');
+    const el = document.createElement('div');
+    el.className = `toast is-${kind}`;
+    const icon = kind === 'success' ? 'uil-check-circle' : (kind === 'error' ? 'uil-times-circle' : 'uil-info-circle');
+    el.innerHTML = `<i class="uil ${icon}"></i> <span>${msg}</span> <i class="uil uil-times toast-close"></i>`;
+    stack.appendChild(el);
+    el.querySelector('.toast-close').addEventListener('click', () => el.remove());
+    setTimeout(() => el.remove(), 4000);
+  };
+
+  // -----------------------------------------------------------
+  // INTERACTIONS
+  // -----------------------------------------------------------
+  // Theme toggle
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    html.dataset.theme = next;
+    themeBtn.querySelector('i').className = next === 'dark' ? 'uil uil-sun' : 'uil uil-moon';
+  });
+
+  // Vault tabs (Files / Templates / Audit Logs)
+  document.querySelectorAll('#vaultTabs .top-tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('#vaultTabs .top-tab').forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      STATE.tab = tab.dataset.tab;
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('is-active', p.dataset.page === STATE.tab));
+      document.getElementById('sideRail').style.display = STATE.tab === 'files' ? '' : 'none';
+    });
+  });
+
+  // Side rail
+  document.querySelectorAll('.rail-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      STATE.scope = btn.dataset.rail;
+      STATE.folder = null;
+      STATE.search = '';
+      document.getElementById('searchInput').value = '';
+      renderCrumb();
+      renderFilesTable();
+    });
+  });
+
+  // Apps Launcher
+  const appsBtn = document.getElementById('appsLauncherBtn');
+  const appsPanel = document.getElementById('appsPanel');
+  appsBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = appsPanel.classList.toggle('is-open');
+    appsBtn.classList.toggle('is-open', isOpen);
+  });
+  document.addEventListener('click', e => {
+    if (!appsPanel.contains(e.target) && !appsBtn.contains(e.target)) {
+      appsPanel.classList.remove('is-open');
+      appsBtn.classList.remove('is-open');
+    }
+  });
+  document.querySelectorAll('.app-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      const app = tile.dataset.app;
+      appsPanel.classList.remove('is-open');
+      appsBtn.classList.remove('is-open');
+      if (app === 'vault') return; // already in Vault
+      const labels = { incomelab:'Income Lab', penny:'Ask Penny', wealthwatch:'Wealth Watch', portal:'Client Portal', firm:'Firm Management' };
+      window.toast(`Demo: only File Vault is implemented. ${labels[app] || app} would launch from here.`, 'info');
+    });
+  });
+
+  // Group pill (placeholder)
+  document.getElementById('groupPill').addEventListener('click', () => {
+    window.toast('Demo: group switcher would open here.', 'info');
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', e => {
+    STATE.search = e.target.value.trim();
+    renderFilesTable();
+  });
+  window.clearSearch = function() {
+    STATE.search = '';
+    document.getElementById('searchInput').value = '';
+    renderFilesTable();
+  };
+
+  // Household select
+  window.changeHouse = function(name) {
+    STATE.house = name;
+    STATE.folder = null;
+    renderCrumb();
+    renderFilesTable();
+  };
+
+  // Files table row click
+  document.getElementById('filesBody').addEventListener('click', e => {
+    const tr = e.target.closest('tr');
+    if (!tr) return;
+    const type = tr.dataset.type;
+    const name = tr.dataset.name;
+    const id = tr.dataset.id;
+    if (type === 'folder' && FOLDER_CONTENT[name]) {
+      STATE.folder = name;
+      renderCrumb();
+      renderFilesTable();
+    } else {
+      const item = findItemById(id);
+      if (item) openSidePanel(item);
+    }
+  });
+
+  window.exitFolder = function() {
+    STATE.folder = null;
+    renderCrumb();
+    renderFilesTable();
+  };
+
+  // Side panel close
+  document.getElementById('panelClose').addEventListener('click', closeSidePanel);
+  document.getElementById('panelOverlay').addEventListener('click', closeSidePanel);
+
+  // Goto audit from panel link
+  window.goToAudit = function(e) {
+    if (e) e.preventDefault();
+    closeSidePanel();
+    document.querySelector('#vaultTabs .top-tab[data-tab="audit"]').click();
+  };
+
+  // ESC closes overlays
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closePopovers();
+      window.closeAllModals();
+      closeSidePanel();
+    }
+  });
+
+  // -----------------------------------------------------------
+  // CUSTOM DROPDOWNS (replace native <select> styling)
+  // -----------------------------------------------------------
+  function upgradeSelectsToDropdowns(root = document) {
+    root.querySelectorAll('select.to-dropdown').forEach(sel => {
+      if (sel._upgraded) return;
+      sel._upgraded = true;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'dropdown ' + (sel.dataset.dropdownClass || '');
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'dropdown-trigger';
+      trigger.setAttribute('aria-haspopup', 'listbox');
+
+      const value = document.createElement('span');
+      value.className = 'dropdown-value';
+      trigger.appendChild(value);
+
+      const chev = document.createElement('i');
+      chev.className = 'uil uil-angle-down dropdown-chev';
+      trigger.appendChild(chev);
+
+      const menu = document.createElement('div');
+      menu.className = 'dropdown-menu';
+      menu.setAttribute('role', 'listbox');
+
+      function syncValue() {
+        const i = sel.selectedIndex;
+        value.textContent = sel.options[i] ? sel.options[i].text : '';
+      }
+
+      function renderMenu() {
+        menu.innerHTML = '';
+        Array.from(sel.options).forEach((opt, idx) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'dropdown-item' + (idx === sel.selectedIndex ? ' is-selected' : '');
+          item.setAttribute('role', 'option');
+          item.textContent = opt.text;
+          item.addEventListener('click', e => {
+            e.stopPropagation();
+            sel.selectedIndex = idx;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            wrap.classList.remove('is-open');
+            renderMenu();
+            syncValue();
+          });
+          menu.appendChild(item);
+        });
+      }
+
+      trigger.addEventListener('click', e => {
+        e.stopPropagation();
+        const willOpen = !wrap.classList.contains('is-open');
+        document.querySelectorAll('.dropdown.is-open').forEach(d => d.classList.remove('is-open'));
+        if (willOpen) wrap.classList.add('is-open');
+      });
+
+      sel.addEventListener('change', () => { syncValue(); renderMenu(); });
+
+      wrap.appendChild(trigger);
+      wrap.appendChild(menu);
+      sel.classList.add('native');
+      syncValue();
+      renderMenu();
+    });
+  }
+
+  // Close dropdowns on outside click / ESC
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.dropdown')) {
+      document.querySelectorAll('.dropdown.is-open').forEach(d => d.classList.remove('is-open'));
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.dropdown.is-open').forEach(d => d.classList.remove('is-open'));
+    }
+  });
+
+  // Wire household select change
+  const houseSel = document.getElementById('householdSelect');
+  if (houseSel) {
+    houseSel.addEventListener('change', () => {
+      window.changeHouse(houseSel.value);
+    });
+  }
+
+  upgradeSelectsToDropdowns();
+
+  // -----------------------------------------------------------
+  // INITIAL RENDER (with brief skeleton to demo loading state)
+  // -----------------------------------------------------------
+  renderCrumb();
+  renderSkeletonRows(8);
+  renderTemplatesGrid();
+  renderAuditTable();
+  setTimeout(() => renderFilesTable(), 700);
+
+  // -----------------------------------------------------------
+  // KEYBOARD SHORTCUTS (basic, demoable)
+  // -----------------------------------------------------------
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea, select')) return;
+    if (e.key === '/') { e.preventDefault(); document.getElementById('searchInput').focus(); }
+    if (e.key === 'n' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.getElementById('newBtn').click(); }
+  });
+
+</script>
+</body>
+</html>
